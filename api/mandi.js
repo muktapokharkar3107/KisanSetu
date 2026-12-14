@@ -30,7 +30,6 @@ export default async function handler(req, res) {
 
     if (!upstream.ok) {
       const rawMessage = (await upstream.text()).slice(0, 500);
-      // Never return the API key or the request URL to the browser.
       const safeMessage = rawMessage
         .replaceAll(apiKey, '[hidden]')
         .replace(/https?:\/\/[^\s"'<>]+/g, '[upstream link]')
@@ -57,18 +56,29 @@ export default async function handler(req, res) {
       records: Array.isArray(data.records) ? data.records : []
     });
   } catch (error) {
+    const cause = error?.cause || {};
     const safeMessage = String(error?.message || 'Unknown request error')
       .replaceAll(apiKey, '[hidden]')
       .slice(0, 200);
+    const causeMessage = String(cause?.message || '')
+      .replaceAll(apiKey, '[hidden]')
+      .slice(0, 200);
+    const causeCode = String(cause?.code || cause?.errno || '')
+      .replaceAll(apiKey, '[hidden]')
+      .slice(0, 80);
 
     console.error('Mandi request failed:', {
       name: error?.name || 'Error',
-      message: safeMessage
+      message: safeMessage,
+      causeCode,
+      causeMessage
     });
 
     return res.status(502).json({
       error: 'Could not complete the request to the government mandi service.',
-      diagnostic: safeMessage
+      diagnostic: safeMessage,
+      causeCode: causeCode || null,
+      causeMessage: causeMessage || null
     });
   }
 }
