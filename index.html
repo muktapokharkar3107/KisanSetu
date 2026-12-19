@@ -1,7 +1,10 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>KisanSetu</title>
-<meta name="claude:search" content="KisanSetu is a free farmer decision tool in English, Hindi and Marathi. It compares selling a crop today with waiting, shows a break-even price, checks storage spoilage risk from moisture, temperature and humidity, and lists demo warehouses and cold stores. Looks like a clean green mobile-first web app with tabs and a printed advice slip. Also called a hold or sell calculator, kisan app, post-harvest storage helper.">
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b5e3f">
+<title>KisanSetu — Store smart. Sell right.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap">
@@ -129,6 +132,8 @@ footer{padding-block:28px 36px;border-top:1px solid var(--line);text-align:cente
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 
+</head>
+<body>
 <header class="top">
   <div class="wrap">
     <span class="brand">
@@ -202,7 +207,6 @@ footer{padding-block:28px 36px;border-top:1px solid var(--line);text-align:cente
         <label><span data-i18n="fState"></span><select id="w-state"></select></label>
         <label><span data-i18n="fDistrict"></span><select id="w-district"></select></label>
         <label><span data-i18n="fType"></span><select id="w-type"></select></label>
-        <label><span data-i18n="fEnwr"></span><select id="w-enwr"></select></label>
         <label><span data-i18n="fCrop"></span><select id="w-crop"></select></label>
       </form>
       <p class="muted" id="whCount" style="margin-top:12px" aria-live="polite"></p>
@@ -328,8 +332,8 @@ footer{padding-block:28px 36px;border-top:1px solid var(--line);text-align:cente
     fState:'State', fDistrict:'District', fType:'Storage type', fEnwr:'e-NWR support', allStates:'All states', allDistricts:'All districts', allTypes:'All types', anyCrop:'Any crop',
     typeWarehouse:'Warehouse', typeCold:'Cold storage', anyOpt:'Any', enwrYes:'Supported', enwrNo:'Not listed',
     whCount:'{n} listings found', whNone:'No listings match. Try removing a filter.',
-    capacity:'{n} MT', rent:'{n} / quintal / month', crops:'Crops', sampleTag:'Sample record — not a real facility',
-    whNote:'These are demo records. Real listings with verified contacts need the full KisanSetu server version. Always confirm capacity, rent and crop suitability directly with a facility.',
+    capacity:'{n} quintals', rent:'{n} / quintal / week', crops:'Crops', sampleTag:'',
+    whNote:'Only records marked verified by the KisanSetu database are shown. Confirm current capacity, rent, crop suitability and availability directly with the facility.',
     fMoist:'Crop moisture (%)', fTemp:'Storage temperature (°C)', fHum:'Relative humidity (%)', fCropType:'Crop type',
     ct_grain:'Grain / pulses', ct_produce:'Onion / produce', ct_other:'Other crop', btnSpoil:'Check risk',
     errSpoil:'Enter moisture 0–100, temperature −20 to 70, humidity 0–100.',
@@ -393,7 +397,7 @@ footer{padding-block:28px 36px;border-top:1px solid var(--line);text-align:cente
     typeWarehouse:'गोदाम', typeCold:'कोल्ड स्टोरेज', anyOpt:'कोई भी', enwrYes:'उपलब्ध', enwrNo:'सूचीबद्ध नहीं',
     whCount:'{n} सूचियाँ मिलीं', whNone:'कोई सूची नहीं मिली। कोई फ़िल्टर हटाकर देखें।',
     capacity:'{n} मीट्रिक टन', rent:'{n} / क्विंटल / माह', crops:'फसलें', sampleTag:'नमूना प्रविष्टि — असली सुविधा नहीं',
-    whNote:'ये डेमो प्रविष्टियाँ हैं। सत्यापित संपर्क वाली असली सूचियाँ किसानसेतु के पूरे सर्वर संस्करण में ही मिलेंगी। क्षमता, किराया और फसल की उपयुक्तता हमेशा सीधे सुविधा से पक्की करें।',
+    whNote:'यहाँ किसानसेतु डेटाबेसमधील पडताळलेल्या नोंदीच दाखवल्या जातात. क्षमता, भाडे, पिकाची योग्यता आणि उपलब्धता थेट सुविधेकडे तपासा।',
     fMoist:'फसल की नमी (%)', fTemp:'भंडारण का तापमान (°C)', fHum:'सापेक्ष आर्द्रता (%)', fCropType:'फसल का प्रकार',
     ct_grain:'अनाज / दालें', ct_produce:'प्याज़ / सब्ज़ी-फल', ct_other:'अन्य फसल', btnSpoil:'जोखिम जाँचें',
     errSpoil:'नमी 0–100, तापमान −20 से 70, आर्द्रता 0–100 के बीच भरें।',
@@ -457,7 +461,7 @@ footer{padding-block:28px 36px;border-top:1px solid var(--line);text-align:cente
     typeWarehouse:'गोदाम', typeCold:'कोल्ड स्टोरेज', anyOpt:'कोणतेही', enwrYes:'उपलब्ध', enwrNo:'नोंद नाही',
     whCount:'{n} नोंदी सापडल्या', whNone:'एकही नोंद जुळली नाही. एखादा फिल्टर काढून पाहा.',
     capacity:'{n} मीट्रिक टन', rent:'{n} / क्विंटल / महिना', crops:'पिके', sampleTag:'नमुना नोंद — खरी सुविधा नाही',
-    whNote:'या डेमो नोंदी आहेत. पडताळलेल्या संपर्कांसह खऱ्या नोंदी किसानसेतूच्या पूर्ण सर्व्हर आवृत्तीतच मिळतील. क्षमता, भाडे आणि पिकाची योग्यता नेहमी थेट सुविधेकडे खात्री करून घ्या.',
+    whNote:'येथे किसानसेतू डेटाबेसमधील पडताळलेल्या नोंदीच दाखवल्या जातात. क्षमता, भाडे, पिकाची योग्यता आणि उपलब्धता थेट सुविधेकडे तपासा.',
     fMoist:'पिकातील ओलावा (%)', fTemp:'साठवणुकीचे तापमान (°C)', fHum:'सापेक्ष आर्द्रता (%)', fCropType:'पिकाचा प्रकार',
     ct_grain:'धान्य / कडधान्ये', ct_produce:'कांदा / भाजीपाला-फळे', ct_other:'इतर पीक', btnSpoil:'धोका तपासा',
     errSpoil:'ओलावा 0–100, तापमान −20 ते 70, आर्द्रता 0–100 दरम्यान भरा.',
@@ -665,14 +669,13 @@ footer{padding-block:28px 36px;border-top:1px solid var(--line);text-align:cente
     var ds = Array.from(new Set(WH.filter(function(w){ return !st || w.state === st; }).map(function(w){ return w.district; }).filter(Boolean))).sort();
     fillSelect($('#w-district'), [['', t('allDistricts')]].concat(ds.map(function(d){ return [d, place(d)]; })));
     fillSelect($('#w-type'), [['', t('allTypes')], ['Warehouse', t('typeWarehouse')], ['Cold storage', t('typeCold')]]);
-    fillSelect($('#w-enwr'), [['', t('anyOpt')], ['yes', t('enwrYes')], ['no', t('enwrNo')]]);
     fillSelect($('#w-crop'), [['', t('anyCrop')]].concat(CROPS.map(function(c){ return [c, t('crop_'+c)]; })));
   }
   function renderWh(){
-    var f = { state:$('#w-state').value, district:$('#w-district').value, type:$('#w-type').value, enwr:$('#w-enwr').value, crop:$('#w-crop').value };
+    var f = { state:$('#w-state').value, district:$('#w-district').value, type:$('#w-type').value, crop:$('#w-crop').value };
     var rows = WH.filter(function(w){
       return (!f.state || w.state === f.state) && (!f.district || w.district === f.district) && (!f.type || w.type === f.type) &&
-             (!f.enwr || (f.enwr === 'yes') === !!w.enwr) && (!f.crop || w.crops.indexOf(f.crop) >= 0);
+             (!f.crop || w.crops.indexOf(f.crop) >= 0);
     });
     $('#whCount').textContent = rows.length ? t('whCount',{n:rows.length}) : (WH.length ? t('whNone') : 'No verified warehouse listings are available yet.');
     $('#whList').innerHTML = rows.map(function(w){
@@ -680,7 +683,7 @@ footer{padding-block:28px 36px;border-top:1px solid var(--line);text-align:cente
         '<span class="muted">' + esc([place(w.district), place(w.state), w.address].filter(Boolean).join(' · ')) + '</span>' +
         '<div class="tags"><span class="tag">' + esc(w.capacity_quintals != null ? t('capacity',{n:fmt(w.capacity_quintals,0)}) : 'Capacity not listed') + '</span>' +
         '<span class="tag">' + esc(w.rent_per_quintal_week != null ? t('rent',{n:inr(w.rent_per_quintal_week)}) : 'Rent on request') + '</span>' +
-        (w.enwr ? '<span class="tag">e-NWR</span>' : '') + '</div>' +
+        '</div>' +
         '<span><b>' + esc(t('crops')) + ':</b> ' + esc(w.crops.length ? w.crops.join(', ') : 'Not listed') + '</span>' +
         '<span><b>Contact:</b> ' + esc(w.contact || 'Contact not provided') + '</span>' +
         '<span class="tiny">Verified listing · ' + esc(w.updated_at ? new Date(w.updated_at).toLocaleDateString('en-IN') : 'Update date not listed') + '</span></article>';
@@ -696,7 +699,7 @@ footer{padding-block:28px 36px;border-top:1px solid var(--line);text-align:cente
       WH = (Array.isArray(data.records) ? data.records : []).map(function(w){
         return { name:w.name, state:w.state, district:w.district, address:w.address, type:w.storage_type,
           capacity_quintals:w.capacity_quintals, rent_per_quintal_week:w.rent_per_quintal_week,
-          contact:w.contact, enwr:!!w.enwr_supported,
+          contact:w.contact,
           crops:Array.isArray(w.crops) ? w.crops : String(w.crops || '').split(',').map(function(x){return x.trim();}).filter(Boolean),
           updated_at:w.updated_at };
       });
@@ -748,7 +751,7 @@ footer{padding-block:28px 36px;border-top:1px solid var(--line);text-align:cente
   });
   $('#spoilForm').addEventListener('submit', function(e){ e.preventDefault(); runSpoil(); });
   $('#w-state').addEventListener('change', function(){ $('#w-district').value = ''; buildFilters(); renderWh(); });
-  ['#w-district','#w-type','#w-enwr','#w-crop'].forEach(function(s){ $(s).addEventListener('change', renderWh); });
+  ['#w-district','#w-type','#w-crop'].forEach(function(s){ $(s).addEventListener('change', renderWh); });
   loadWarehouses();
 
   function setLiveStatus(id, message, kind){ var el=$(id); el.textContent=message; el.className='tiny'+(kind?' '+kind:''); }
