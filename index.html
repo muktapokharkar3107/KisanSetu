@@ -802,6 +802,7 @@ footer{padding-block:28px 36px;border-top:1px solid var(--line);text-align:cente
       var c=wd.current; setLiveStatus('#weather-status','Current conditions for '+loc.name+(loc.admin1?', '+loc.admin1:'')+'.','ok');
       $('#weather-output').innerHTML='<div class="nums"><div class="num"><span>Temperature</span><b>'+esc(c.temperature_2m)+'°C</b></div><div class="num"><span>Humidity</span><b>'+esc(c.relative_humidity_2m)+'%</b></div><div class="num"><span>Precipitation</span><b>'+esc(c.precipitation)+' mm</b></div></div><p class="tiny">Observation time: '+esc(c.time||'Not supplied')+'</p>';
       $('#s-hum').value=c.relative_humidity_2m; $('#s-temp').value=c.temperature_2m;
+      runSpoil();
     } catch(error){setLiveStatus('#weather-status',error.message,'error');}
   });
 
