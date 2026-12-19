@@ -764,8 +764,31 @@ footer{padding-block:28px 36px;border-top:1px solid var(--line);text-align:cente
       var rows=Array.isArray(d.records)?d.records:[];
       if(!rows.length){setLiveStatus('#mandi-status','No matching records returned. Try a broader search.');return;}
       setLiveStatus('#mandi-status',rows.length+' reported records received from '+(d.source||'market data service')+'.','ok');
-      out.innerHTML='<table><thead><tr><th>Date</th><th>Market</th><th>Commodity</th><th>Modal ₹/qtl</th><th></th></tr></thead><tbody>'+rows.map(function(x){return '<tr><td>'+esc(x.arrival_date||'—')+'</td><td>'+esc(x.market||'—')+'</td><td>'+esc(x.commodity||'—')+'</td><td>'+esc(x.modal_price||'—')+'</td><td><button class="btn ghost use-mandi" type="button" data-price="'+(Number(x.modal_price)||0)+'">Use</button></td></tr>';}).join('')+'</tbody></table>';
-      Array.prototype.forEach.call(out.querySelectorAll('.use-mandi'),function(b){b.addEventListener('click',function(){var price=Number(b.getAttribute('data-price'));if(price>0){$('#c-today').value=price;showTab('calc');$('#tab-calc').focus();}});});
+      function marketNumber(value){
+        var n = Number(String(value == null ? '' : value).replace(/,/g,'').trim());
+        return Number.isFinite(n) ? n : 0;
+      }
+      function marketText(value){ return value == null || value === '' ? '—' : String(value); }
+      out.innerHTML='<table><thead><tr><th>Date</th><th>Market</th><th>Commodity</th><th>Min ₹/qtl</th><th>Max ₹/qtl</th><th>Modal ₹/qtl</th><th></th></tr></thead><tbody>'+rows.map(function(x){
+        var price=marketNumber(x.modal_price);
+        return '<tr><td>'+esc(marketText(x.arrival_date))+'</td><td>'+esc(marketText(x.market))+'</td><td>'+esc(marketText(x.commodity))+'</td><td>'+esc(marketText(x.min_price))+'</td><td>'+esc(marketText(x.max_price))+'</td><td>'+esc(marketText(x.modal_price))+'</td><td><button class="btn ghost use-mandi" type="button" data-price="'+price+'" data-commodity="'+esc(x.commodity||'')+'">Use</button></td></tr>';
+      }).join('')+'</tbody></table>';
+      Array.prototype.forEach.call(out.querySelectorAll('.use-mandi'),function(b){
+        b.addEventListener('click',function(){
+          var price=marketNumber(b.getAttribute('data-price'));
+          if(price>0){
+            $('#c-today').value=price;
+            var commodity=(b.getAttribute('data-commodity')||'').toLowerCase().replace(/[^a-z]/g,'');
+            var cropOption=Array.prototype.find.call($('#c-crop').options,function(option){
+              return option.value.toLowerCase().replace(/[^a-z]/g,'')===commodity ||
+                (commodity==='soyabean' && option.value==='Soybean');
+            });
+            if(cropOption) $('#c-crop').value=cropOption.value;
+            var current=readCalc(); lastCalc=current?holdOrSell(current):null; renderCalc();
+            showTab('calc'); $('#tab-calc').focus();
+          }
+        });
+      });
     } catch(error){setLiveStatus('#mandi-status',error.message,'error');}
   });
   $('#load-weather').addEventListener('click', async function(){
