@@ -1,75 +1,795 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#174d35">
-<title>KisanSetu — Store smart. Sell right.</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>KisanSetu</title>
+<meta name="claude:search" content="KisanSetu is a free farmer decision tool in English, Hindi and Marathi. It compares selling a crop today with waiting, shows a break-even price, checks storage spoilage risk from moisture, temperature and humidity, and lists demo warehouses and cold stores. Looks like a clean green mobile-first web app with tabs and a printed advice slip. Also called a hold or sell calculator, kisan app, post-harvest storage helper.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap">
 <style>
-:root{--green:#174d35;--green2:#28764d;--lime:#d8ed9c;--cream:#f7f6ee;--ink:#1b2a20;--muted:#65746a;--line:#e0e7dc;--white:#fff;--orange:#efad4e}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
-header{background:rgba(247,246,238,.94);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.nav{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:1.25rem;color:var(--green);letter-spacing:-.04em}.logo{width:38px;height:38px;border-radius:12px;background:var(--green);display:grid;place-items:center;color:var(--lime);font-size:1.3rem}.navlinks{display:flex;align-items:center;gap:25px;color:#4d5e52;font-size:.93rem}.navlinks a:hover{color:var(--green)}.nav-cta,.btn{border:0;background:var(--green);color:white;padding:12px 18px;border-radius:12px;font-weight:750;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:8px;transition:.2s}.nav-cta:hover,.btn:hover{background:#0f3926;transform:translateY(-1px)}.btn.light{background:white;color:var(--green);border:1px solid var(--line)}.btn.lime{background:var(--lime);color:var(--green)}.hero{padding:70px 0 54px;background:radial-gradient(circle at 83% 22%,#e2edc9 0,transparent 29%),linear-gradient(135deg,#f7f6ee 0%,#edf3e5 100%);overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:45px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#e7efdc;color:var(--green);border:1px solid #d6e3c8;padding:7px 12px;border-radius:999px;font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}.eyebrow i{width:7px;height:7px;border-radius:50%;background:#4f9b5d}.hero h1{font-size:clamp(2.8rem,6vw,5rem);letter-spacing:-.065em;line-height:.99;margin:22px 0 20px;color:var(--green);max-width:650px}.hero h1 span{color:#78a64c}.hero p{font-size:1.1rem;color:#5b6b5f;max-width:560px;margin:0 0 27px}.actions{display:flex;gap:12px;flex-wrap:wrap}.fineprint{font-size:.82rem;color:var(--muted);margin-top:15px}.visual{min-height:360px;position:relative;display:grid;place-items:center}.sun{position:absolute;width:300px;height:300px;border-radius:50%;background:#d8e8b9;right:5%;top:2%;opacity:.7}.farm-card{position:relative;width:min(390px,100%);background:white;border:1px solid #e0e7d9;border-radius:26px;padding:23px;box-shadow:0 24px 60px #1e49251a;transform:rotate(2deg)}.card-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.85rem}.pill{background:#e7f3dd;color:#2e7143;border-radius:999px;padding:5px 10px;font-weight:800;font-size:.75rem}.crop{display:flex;align-items:center;gap:15px;margin:22px 0}.crop-icon{width:62px;height:62px;border-radius:18px;background:#f4e8c7;display:grid;place-items:center;font-size:2rem}.crop h3{margin:0;font-size:1.15rem}.crop p{margin:2px 0 0;font-size:.83rem}.price-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.price{padding:14px;background:#f7f8f3;border-radius:14px}.price small{display:block;color:var(--muted)}.price strong{font-size:1.25rem;color:var(--green)}.price.best{background:var(--green);color:white}.price.best small,.price.best strong{color:white}.gain{margin-top:12px;padding:12px 14px;background:#eff6e5;border-radius:12px;color:#316a3d;font-weight:800;display:flex;justify-content:space-between}.floating{position:absolute;bottom:20px;left:0;background:white;border:1px solid var(--line);box-shadow:0 10px 35px #1e49251a;border-radius:16px;padding:13px 16px;font-size:.85rem;font-weight:750;transform:rotate(-4deg)}section{padding:72px 0}.section-head{max-width:700px;margin-bottom:30px}.kicker{font-size:.78rem;color:var(--green2);font-weight:850;letter-spacing:.1em;text-transform:uppercase}.section-head h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.08;letter-spacing:-.05em;margin:10px 0 12px;color:var(--green)}.section-head p{color:var(--muted);margin:0}.stats{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:15px;margin-top:30px}.stat{padding:24px;background:white;border:1px solid var(--line);border-radius:20px}.stat.feature{background:var(--green);color:white}.stat .num{font-size:clamp(1.7rem,3vw,2.5rem);font-weight:850;letter-spacing:-.05em}.stat p{margin:6px 0 0;color:var(--muted);font-size:.9rem}.stat.feature p{color:#d5e6d8}.tools{background:#eef2e8}.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.tool-card{background:white;border:1px solid var(--line);border-radius:22px;padding:23px;display:flex;flex-direction:column;min-width:0}.tool-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#eaf2df;font-size:1.5rem}.tool-card h3{margin:17px 0 7px;color:var(--green);font-size:1.25rem}.tool-card>p{margin:0 0 18px;color:var(--muted);font-size:.92rem}.tool-card .btn{margin-top:auto;width:100%}.tool-panel{margin-top:22px;background:white;border:1px solid var(--line);border-radius:24px;padding:26px;display:none;box-shadow:0 15px 40px #174d350b}.tool-panel.active{display:block;animation:up .25s ease}@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.panel-head{display:flex;justify-content:space-between;gap:16px;align-items:start;margin-bottom:20px}.panel-head h3{margin:0;color:var(--green);font-size:1.5rem}.panel-head p{margin:5px 0 0;color:var(--muted);font-size:.9rem}.close{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 11px;cursor:pointer}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field label{display:block;font-size:.85rem;font-weight:750;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid #d7e0d4;border-radius:11px;padding:12px;background:white;color:var(--ink);font:inherit;outline:none}.field input:focus,.field select:focus{border-color:var(--green2);box-shadow:0 0 0 3px #28764d18}.field.full{grid-column:1/-1}.result{display:none;margin-top:18px;padding:18px;border-radius:15px;background:#eff6e5;border:1px solid #dce9ce}.result.show{display:block}.result strong{font-size:1.2rem;color:var(--green)}.result p{margin:5px 0 0;color:#536656}.warehouse-list{display:grid;gap:12px;margin-top:20px}.warehouse{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px;border:1px solid var(--line);border-radius:15px}.warehouse h4{margin:0;color:var(--green)}.warehouse p{margin:3px 0 0;color:var(--muted);font-size:.87rem}.warehouse b{white-space:nowrap;color:var(--green)}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.step{padding:20px 18px;border-top:3px solid #b6d18e;background:white;border-radius:0 0 16px 16px}.step-num{font-size:.75rem;font-weight:900;color:#6b9649;letter-spacing:.1em}.step h3{font-size:1rem;margin:12px 0 6px;color:var(--green)}.step p{font-size:.88rem;color:var(--muted);margin:0}.callout{background:var(--green);color:white;border-radius:26px;padding:38px;display:flex;align-items:center;justify-content:space-between;gap:25px}.callout h2{font-size:clamp(1.7rem,4vw,2.7rem);letter-spacing:-.05em;line-height:1.08;margin:0 0 10px}.callout p{margin:0;color:#d5e6d8;max-width:600px}.callout .btn{flex-shrink:0}footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.note{font-size:.8rem;color:var(--muted);margin-top:16px}.tag{display:inline-block;font-size:.75rem;background:#f5f1e5;color:#88651d;padding:5px 9px;border-radius:8px;font-weight:800}
+/* Layout concept: a mandi advice slip beside a tabbed working panel; one green, one amber, nothing else shouting. */
+:root{
+  --bg:#eef3ee; --surface:#ffffff; --surface-2:#e3ece5; --ink:#14251c; --muted:#4f6256; --line:#cfdad2;
+  --green:#1b5e3f; --green-ink:#ffffff; --green-soft:#d8eadf; --amber:#b86e00; --amber-soft:#fbecc9;
+  --red:#b3261e; --red-soft:#fbe3e0; --ok:#2a8a56;
+  --font:"Mukta","Noto Sans Devanagari","Nirmala UI",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1913; --surface:#15251b; --surface-2:#1d3125; --ink:#e7f0ea; --muted:#9db3a5; --line:#2b4535;
+    --green:#5fc08f; --green-ink:#0b1c13; --green-soft:#1f3b2b; --amber:#f0b429; --amber-soft:#3a2f10;
+    --red:#ff8a80; --red-soft:#3d1c19; --ok:#5fc08f; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1913; --surface:#15251b; --surface-2:#1d3125; --ink:#e7f0ea; --muted:#9db3a5; --line:#2b4535;
+  --green:#5fc08f; --green-ink:#0b1c13; --green-soft:#1f3b2b; --amber:#f0b429; --amber-soft:#3a2f10;
+  --red:#ff8a80; --red-soft:#3d1c19; --ok:#5fc08f; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30}
+h1,h2,h3,h4,p{margin:0}
+h1{font-size:clamp(2rem,6.4vw,3.3rem);line-height:1.12;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(1.5rem,4.2vw,2.1rem);line-height:1.2;font-weight:800;text-wrap:balance}
+h3{font-size:1.1rem;font-weight:700}
+.wrap{max-width:1060px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.muted{color:var(--muted)} .tiny{font-size:.82rem;color:var(--muted)}
+.eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
 
-.live-section{background:#fff}.live-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.live-card{background:#f8faf5;border:1px solid var(--line);border-radius:20px;padding:22px;min-width:0}.live-card h3{margin:0 0 8px;color:var(--green)}.live-card p{color:var(--muted);font-size:.9rem}.live-output{margin-top:14px;overflow:auto}.live-output table{width:100%;border-collapse:collapse;font-size:.86rem}.live-output th,.live-output td{text-align:left;padding:9px;border-bottom:1px solid var(--line);white-space:nowrap}.status{padding:10px 12px;border-radius:10px;background:#eef2e8;color:var(--green);font-size:.86rem;margin-top:12px}.status.error{background:#fff0e9;color:#8b3c20}.status.ok{background:#e8f4e7;color:#24643b}.live-card .field{margin-top:12px}.live-card .btn{margin-top:14px}.small-note{font-size:.78rem!important;color:var(--muted)}
-@media(max-width:800px){.live-grid{grid-template-columns:1fr}}
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;flex-wrap:wrap;padding-block:6px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.25rem;color:var(--green)}
+.brand svg{width:26px;height:26px;flex:none}
+.lang{display:inline-flex;border:1.5px solid var(--green);border-radius:999px;overflow:hidden}
+.lang button{font:inherit;font-weight:700;font-size:.95rem;padding:6px 14px;min-height:40px;border:0;background:transparent;color:var(--green);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--green);color:var(--green-ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 
-@media(max-width:800px){.navlinks{gap:12px}.navlinks a:not(.nav-cta){display:none}.hero-grid{grid-template-columns:1fr;gap:15px}.visual{min-height:330px}.stats{grid-template-columns:1fr 1fr}.stat.feature{grid-column:1/-1}.tool-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.callout{align-items:flex-start;flex-direction:column}}
-@media(max-width:500px){.nav{min-height:65px}.nav-cta{padding:10px 12px;font-size:.83rem}.hero{padding:48px 0 35px}.hero h1{font-size:3rem}.visual{min-height:300px}.farm-card{padding:17px}.sun{width:240px;height:240px}.floating{left:-5px;bottom:0}.stats{grid-template-columns:1fr}.stat.feature{grid-column:auto}section{padding:52px 0}.steps{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.tool-panel{padding:18px}.warehouse{align-items:flex-start;flex-direction:column}.callout{padding:27px}}
+/* hero */
+.hero{padding-block:36px 28px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
+.hero-copy{display:flex;flex-direction:column;gap:14px;min-width:0}
+.lead{font-size:1.15rem;color:var(--muted);max-width:34em}
+.slip{background:var(--surface);border:1.5px solid var(--ink);border-radius:6px;padding:18px 18px 14px;min-width:0;position:relative;box-shadow:6px 6px 0 var(--green)}
+.slip-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.slip h3{font-size:1.5rem;margin:8px 0 0}
+.slip dl{margin:10px 0 0}
+.slip dl>div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px dashed var(--line)}
+.slip dt{color:var(--muted)} .slip dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.slip .total dd{font-size:1.3rem;color:var(--green)} .slip .total.neg dd{color:var(--red)}
+.stamp{font-weight:800;letter-spacing:.06em;padding:2px 10px;border:2px solid currentColor;border-radius:4px;transform:rotate(-4deg);display:inline-block}
+.stamp.hold,.stamp.low{color:var(--green)} .stamp.sell,.stamp.high{color:var(--red)} .stamp.marginal,.stamp.medium{color:var(--amber)}
+@media (max-width:780px){.hero .wrap{grid-template-columns:1fr}}
+
+/* tabs + panels */
+.tools{padding-block:12px 40px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.tabs button{font:inherit;font-weight:700;padding:10px 18px;min-height:46px;border:1.5px solid var(--line);border-bottom:none;border-radius:var(--radius) var(--radius) 0 0;background:var(--surface-2);color:var(--muted);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--green);border-color:var(--line);position:relative;top:1px}
+.panel{background:var(--surface);border:1.5px solid var(--line);border-radius:0 var(--radius) var(--radius) var(--radius);padding:22px;min-width:0}
+.panel-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start}
+@media (max-width:860px){.panel-grid{grid-template-columns:1fr}.panel{padding:16px}}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form .full{grid-column:1/-1}
+@media (max-width:440px){form{grid-template-columns:1fr}}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.95rem;min-width:0}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:46px;width:100%;min-width:0}
+input:focus,select:focus{border-color:var(--green)}
+.btn{font:inherit;font-weight:700;background:var(--green);color:var(--green-ink);border:2px solid var(--green);border-radius:999px;padding:10px 22px;min-height:46px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--green)}
+.btn:hover{filter:brightness(1.08)}
+
+/* results */
+.result{display:flex;flex-direction:column;gap:12px;min-width:0}
+.verdict{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:520px){.nums{grid-template-columns:1fr}}
+.num{background:var(--surface-2);border-radius:10px;padding:10px 12px}
+.num span{display:block;font-size:.82rem;color:var(--muted)}
+.num b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.num.pos b{color:var(--green)} .num.neg b{color:var(--red)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--surface-2)} td.r,th.r{text-align:right} tr:last-child td{border-bottom:0}
+.factor{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:8px}
+.dot.ok{background:var(--ok)} .dot.watch{background:var(--amber)} .dot.high{background:var(--red)}
+.meter{height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok)} .meter.medium i{background:var(--amber)} .meter.high i{background:var(--red)}
+ul.tips{margin:4px 0 0;padding-left:1.2rem;display:grid;gap:4px}
+.err{color:var(--red);font-weight:700}
+.copyrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+textarea.fallback{width:100%;min-height:96px;font:inherit;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:8px}
+
+/* warehouses */
+.wh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
+.wh{border:1.5px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.8rem;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--green-soft);color:var(--green)}
+.tag.sample{background:var(--amber-soft);color:var(--amber)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+
+/* connected data */
+#mandi-status,#weather-status{padding:9px 11px;border-radius:9px;background:var(--surface-2)}
+#mandi-status.error,#weather-status.error{background:var(--red-soft);color:var(--red)}
+#mandi-status.ok,#weather-status.ok{background:var(--green-soft);color:var(--green)}
+#weather-output .nums{margin-top:8px}
+/* sections */
+.section{padding-block:40px}
+.section.alt{background:var(--surface-2)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.big{font-size:2.2rem;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
+.step b{color:var(--amber);font-size:.85rem;letter-spacing:.06em}
+.note{margin-top:22px;padding:14px 16px;border-left:4px solid var(--amber);background:var(--amber-soft);border-radius:0 10px 10px 0}
+footer{padding-block:28px 36px;border-top:1px solid var(--line);text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
-</head>
-<body>
-<header><div class="wrap nav"><a class="brand" href="#home"><span class="logo">🌱</span>KisanSetu</a><nav class="navlinks"><a href="#problem">Why KisanSetu</a><a href="#tools">Tools</a><a href="#how">How it works</a><a class="nav-cta" href="#tools">Try the tools ↗</a></nav></div></header>
+
+<header class="top">
+  <div class="wrap">
+    <span class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29V15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M16 17C16 10 11 6 4 6c0 7 4 11 12 11Z" fill="currentColor"/><path d="M16 14c0-6 4-9 11-9 0 6-3 10-11 10Z" fill="currentColor" opacity=".65"/></svg>
+      KisanSetu
+    </span>
+    <div class="lang" role="group" aria-label="Language / भाषा">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+      <button type="button" data-lang="mr" aria-pressed="false" lang="mr">मराठी</button>
+    </div>
+  </div>
+</header>
+
 <main>
-<section class="hero" id="home"><div class="wrap hero-grid"><div><span class="eyebrow"><i></i> Post-harvest loss · Storage · Price protection</span><h1>Store smart.<br><span>Sell right.</span></h1><p>KisanSetu helps farmers compare selling today with waiting, find storage options, and understand crop spoilage risks — before making the next big decision.</p><div class="actions"><a class="btn" href="#tools">Explore farmer tools <span>↗</span></a><a class="btn light" href="#how">How it works</a></div><div class="fineprint">Designed for any phone browser — no special app required.</div></div><div class="visual"><div class="sun"></div><div class="farm-card"><div class="card-top"><span>ADVICE SLIP · SAMPLE</span><span class="pill">HOLD</span></div><div class="crop"><div class="crop-icon">🌾</div><div><h3>Soybean</h3><p>40 quintals · illustrative example</p></div></div><div class="price-row"><div class="price"><small>Sell today</small><strong>₹1,92,000</strong></div><div class="price best"><small>Wait 8 weeks</small><strong>₹1,99,985</strong></div></div><div class="gain"><span>Estimated difference</span><span>+ ₹7,985</span></div><p style="font-size:.76rem;color:#718071;margin:12px 0 0">Example only — actual outcomes depend on market price, storage cost and crop loss.</p></div><div class="floating">✓ Clear advice, simpler decisions</div></div></div></section>
-<section id="problem"><div class="wrap"><div class="section-head"><span class="kicker">The challenge</span><h2>Farmers can lose value twice.</h2><p>When many farmers harvest at once, prices can fall. Without safe, nearby storage, crops may spoil before a better selling opportunity arrives.</p></div><div class="stats"><div class="stat feature"><div class="num">₹92,651 crore</div><p>Estimated annual value of harvest and post-harvest losses of major produce in India, cited in the project presentation (ICAR-CIPHET, 2015).</p></div><div class="stat"><div class="num">01</div><strong>Harvest at the same time</strong><p>Market arrivals rise and prices may drop.</p></div><div class="stat"><div class="num">02</div><strong>Storage is hard to access</strong><p>Heat, moisture and pests can reduce crop quality.</p></div></div><p class="note">The loss estimate is historical and is shown as cited in the project presentation, not as a current estimate.</p></div></section>
-<section class="tools" id="tools"><div class="wrap"><div class="section-head"><span class="kicker">Interactive demo</span><h2>Three tools you can try.</h2><p>Try the calculator, explore verified storage listings and check live weather. Any estimate is informational, not a guaranteed forecast.</p></div><div class="tool-grid"><article class="tool-card"><div class="tool-icon">📈</div><h3>Hold or sell</h3><p>Compare selling now with a possible future price, including storage rent and expected shrinkage.</p><button class="btn" data-open="hold">Open calculator ↗</button></article><article class="tool-card"><div class="tool-icon">🏚️</div><h3>Warehouse finder</h3><p>Search verified warehouse records from the KisanSetu database.</p><button class="btn" data-open="warehouse">Find storage ↗</button></article><article class="tool-card"><div class="tool-icon">🌡️</div><h3>Spoilage risk</h3><p>Check sample moisture, temperature and humidity readings for a simple risk indication.</p><button class="btn" data-open="risk">Check crop risk ↗</button></article></div>
-<div class="tool-panel" id="panel-hold"><div class="panel-head"><div><h3>Hold or sell calculator</h3><p>Estimate whether a future price could cover storage cost and quantity loss.</p></div><button class="close" data-close aria-label="Close">✕</button></div><div class="form-grid"><div class="field"><label for="crop">Crop</label><select id="crop"><option>Soybean</option><option>Wheat</option><option>Onion</option><option>Rice</option><option>Maize</option></select></div><div class="field"><label for="qty">Quantity (quintals)</label><input id="qty" type="number" min="1" value="40"></div><div class="field"><label for="today">Price today (₹ / quintal)</label><input id="today" type="number" min="1" value="4800"></div><div class="field"><label for="future">Expected price later (₹ / quintal)</label><input id="future" type="number" min="1" value="5200"></div><div class="field"><label for="weeks">Waiting period (weeks)</label><input id="weeks" type="number" min="1" max="52" value="8"></div><div class="field"><label for="rent">Storage cost (₹ / quintal / week)</label><input id="rent" type="number" min="0" value="15"></div><div class="field"><label for="shrink">Expected quantity loss (%)</label><input id="shrink" type="number" min="0" max="100" value="2"></div><div class="field full"><button class="btn" id="calculate">Calculate comparison</button></div></div><div class="result" id="hold-result" aria-live="polite"></div><p class="note">This simple model excludes transport, loan interest, taxes, quality discounts and uncertainty in future prices.</p></div>
-<div class="tool-panel" id="panel-warehouse"><div class="panel-head"><div><h3>Warehouse finder</h3><p>Verified listings from the KisanSetu database. Availability must be confirmed directly with the facility.</p></div><button class="close" data-close aria-label="Close">✕</button></div><div class="form-grid"><div class="field"><label for="wtype">Storage type</label><select id="wtype"><option value="all">All types</option><option>Warehouse</option><option>Cold storage</option></select></div><div class="field"><label for="enwr">e-NWR support</label><select id="enwr"><option value="all">Any</option><option value="yes">Supported</option><option value="no">Not listed</option></select></div></div><div class="warehouse-list" id="warehouse-list"></div><p class="note">Contact the facility directly to confirm capacity, rent, crop suitability, distance and receipt/pledge-loan eligibility.</p></div>
-<div class="tool-panel" id="panel-risk"><div class="panel-head"><div><h3>Spoilage risk check</h3><p>Basic illustrative warning based on the readings you enter.</p></div><button class="close" data-close aria-label="Close">✕</button></div><div class="form-grid"><div class="field"><label for="moisture">Crop moisture (%)</label><input id="moisture" type="number" min="0" max="100" value="14"></div><div class="field"><label for="temp">Storage temperature (°C)</label><input id="temp" type="number" min="-10" max="80" value="30"></div><div class="field"><label for="humidity">Relative humidity (%)</label><input id="humidity" type="number" min="0" max="100" value="75"></div><div class="field"><label for="riskcrop">Crop type</label><select id="riskcrop"><option value="grain">Grain / pulses</option><option value="onion">Onion / produce</option><option value="other">Other crop</option></select></div><div class="field full"><button class="btn" id="check-risk">Check risk</button></div></div><div class="result" id="risk-result" aria-live="polite"></div><p class="note">Safe storage limits vary by crop, variety, duration and storage method. Use local agricultural guidance for actual decisions.</p></div>
-</div></section>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="eyebrow" data-i18n="eyebrow"></p>
+      <h1 data-i18n="title"></h1>
+      <p class="lead" data-i18n="lead"></p>
+      <p class="tiny" data-i18n="phoneNote"></p>
+    </div>
+    <aside class="slip" aria-labelledby="slipTitle">
+      <div class="slip-head"><span id="slipTitle" data-i18n="slipTitle"></span><span class="stamp hold" id="heroStamp">HOLD</span></div>
+      <h3 id="heroCrop"></h3>
+      <p class="tiny" id="heroQty"></p>
+      <dl>
+        <div><dt data-i18n="sellToday"></dt><dd id="heroSell"></dd></div>
+        <div><dt id="heroWaitLbl"></dt><dd id="heroWait"></dd></div>
+        <div class="total" id="heroTotal"><dt data-i18n="estDiff"></dt><dd id="heroDiff"></dd></div>
+      </dl>
+      <p class="tiny" data-i18n="slipNote"></p>
+    </aside>
+  </div>
+</section>
 
-<section class="live-section" id="live-data"><div class="wrap"><div class="section-head"><span class="kicker">Connected data</span><h2>Check current market and weather information.</h2><p>Market records are requested from the Government of India's data.gov.in API through a protected server endpoint. Weather comes from Open-Meteo. Availability depends on service access and deployment configuration.</p></div><div class="live-grid">
-<div class="live-card"><h3>📊 Live mandi prices</h3><p>Search recent reported mandi prices by state, district and crop.</p><div class="field"><label for="m-state">State</label><input id="m-state" value="Maharashtra" placeholder="e.g. Maharashtra"></div><div class="field"><label for="m-district">District (optional)</label><input id="m-district" placeholder="e.g. Pune"></div><div class="field"><label for="m-crop">Commodity (optional)</label><input id="m-crop" placeholder="e.g. Soyabean"></div><button class="btn" id="load-mandi">Fetch mandi prices</button><div id="mandi-status" class="status" role="status">Ready. Configure DATA_GOV_API_KEY on Vercel to enable market data.</div><div id="mandi-output" class="live-output"></div><p class="small-note">Source: data.gov.in. Prices are reported market observations, not guaranteed offers. Check the record date and market before making decisions.</p></div>
-<div class="live-card"><h3>🌦️ Current weather</h3><p>Get current weather for a town or city. Weather is not a direct measurement of grain moisture or warehouse conditions.</p><div class="field"><label for="weather-place">Town / city</label><input id="weather-place" value="Pune" placeholder="e.g. Pune"></div><button class="btn" id="load-weather">Get current weather</button><div id="weather-status" class="status" role="status">Weather data is ready to fetch.</div><div id="weather-output" class="live-output"></div><p class="small-note">Source: Open-Meteo geocoding and forecast services. Weather is indicative; use crop-specific storage guidance and actual store measurements.</p></div>
-</div></div></section>
+<section class="tools" id="tools">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Tools">
+      <button type="button" role="tab" id="tab-calc" aria-controls="pane-calc" aria-selected="true" data-tab="calc" data-i18n="tabCalc"></button>
+      <button type="button" role="tab" id="tab-wh" aria-controls="pane-wh" aria-selected="false" tabindex="-1" data-tab="wh" data-i18n="tabWh"></button>
+      <button type="button" role="tab" id="tab-spoil" aria-controls="pane-spoil" aria-selected="false" tabindex="-1" data-tab="spoil" data-i18n="tabSpoil"></button>
+    </div>
 
-<section id="how"><div class="wrap"><div class="section-head"><span class="kicker">From data to decision</span><h2>Useful information. Clear next steps.</h2><p>The KisanSetu concept connects crop, storage and price information in one place.</p></div><div class="steps"><div class="step"><span class="step-num">STEP 01</span><h3>Bring data together</h3><p>Market prices, weather and warehouse listings can inform a decision.</p></div><div class="step"><span class="step-num">STEP 02</span><h3>Check the options</h3><p>Compare possible future prices, costs and storage risks.</p></div><div class="step"><span class="step-num">STEP 03</span><h3>Get simple advice</h3><p>See a hold-or-sell comparison, break-even price and risk tips.</p></div><div class="step"><span class="step-num">STEP 04</span><h3>Reach farmers</h3><p>Future versions could add regional languages, voice and alerts.</p></div></div><p class="note">Live mandi data and verified warehouse listings require deployment configuration. Weather is fetched from Open-Meteo. AI image checks and SMS/WhatsApp alerts are not included in this version.</p></div></section>
-<section><div class="wrap"><div class="callout"><div><h2>Better choices start with better information.</h2><p>KisanSetu aims to help farmers protect crop value, find storage and choose when to sell with more confidence.</p></div><a class="btn lime" href="#tools">Try the demo tools ↗</a></div></div></section>
+    <!-- Hold or sell -->
+    <div class="panel" role="tabpanel" id="pane-calc" aria-labelledby="tab-calc">
+      <div class="panel-grid">
+        <div>
+          <form id="calcForm" novalidate>
+            <label class="full"><span data-i18n="fCrop"></span>
+              <select id="c-crop"><option value="Soybean" data-i18n="crop_Soybean"></option><option value="Wheat" data-i18n="crop_Wheat"></option><option value="Onion" data-i18n="crop_Onion"></option><option value="Rice" data-i18n="crop_Rice"></option><option value="Maize" data-i18n="crop_Maize"></option></select>
+            </label>
+            <label><span data-i18n="fQty"></span><input id="c-qty" type="number" inputmode="decimal" min="0.1" step="any" value="40"></label>
+            <label><span data-i18n="fPriceToday"></span><input id="c-today" type="number" inputmode="decimal" min="1" step="any" value="4800"></label>
+            <label><span data-i18n="fPriceLater"></span><input id="c-later" type="number" inputmode="decimal" min="1" step="any" value="5400"></label>
+            <label><span data-i18n="fWeeks"></span><input id="c-weeks" type="number" inputmode="decimal" min="0" max="104" step="any" value="8"></label>
+            <label><span data-i18n="fStorage"></span><input id="c-store" type="number" inputmode="decimal" min="0" step="any" value="5"></label>
+            <label><span data-i18n="fLoss"></span><input id="c-loss" type="number" inputmode="decimal" min="0" max="60" step="any" value="3"></label>
+            <div class="full"><button class="btn" type="submit" data-i18n="btnCalc"></button></div>
+          </form>
+          <p class="tiny" style="margin-top:10px" data-i18n="calcHint"></p>
+        </div>
+        <div class="result" id="calcOut" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- Warehouses -->
+    <div class="panel" role="tabpanel" id="pane-wh" aria-labelledby="tab-wh" hidden>
+      <form id="whForm" class="filters" style="display:grid" novalidate>
+        <label><span data-i18n="fState"></span><select id="w-state"></select></label>
+        <label><span data-i18n="fDistrict"></span><select id="w-district"></select></label>
+        <label><span data-i18n="fType"></span><select id="w-type"></select></label>
+        <label><span data-i18n="fEnwr"></span><select id="w-enwr"></select></label>
+        <label><span data-i18n="fCrop"></span><select id="w-crop"></select></label>
+      </form>
+      <p class="muted" id="whCount" style="margin-top:12px" aria-live="polite"></p>
+      <div class="wh-grid" id="whList"></div>
+      <p class="tiny" style="margin-top:14px" data-i18n="whNote"></p>
+    </div>
+
+    <!-- Spoilage -->
+    <div class="panel" role="tabpanel" id="pane-spoil" aria-labelledby="tab-spoil" hidden>
+      <div class="panel-grid">
+        <div>
+          <form id="spoilForm" novalidate>
+            <label><span data-i18n="fMoist"></span><input id="s-moist" type="number" inputmode="decimal" min="0" max="100" step="any" value="13"></label>
+            <label><span data-i18n="fTemp"></span><input id="s-temp" type="number" inputmode="decimal" min="-20" max="70" step="any" value="28"></label>
+            <label><span data-i18n="fHum"></span><input id="s-hum" type="number" inputmode="decimal" min="0" max="100" step="any" value="70"></label>
+            <label><span data-i18n="fCropType"></span>
+              <select id="s-type"><option value="grain" data-i18n="ct_grain"></option><option value="produce" data-i18n="ct_produce"></option><option value="other" data-i18n="ct_other"></option></select>
+            </label>
+            <div class="full"><button class="btn" type="submit" data-i18n="btnSpoil"></button></div>
+          </form>
+        </div>
+        <div class="result" id="spoilOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="live-data">
+  <div class="wrap">
+    <h2>Live market and weather information</h2>
+    <p class="muted" style="max-width:48em;margin-top:8px">Market prices are requested through KisanSetu’s protected server endpoint. Weather is provided by Open-Meteo. Availability depends on the external services and deployment configuration.</p>
+    <div class="cols">
+      <article class="card" style="gap:10px">
+        <h3>📊 Mandi prices</h3>
+        <label>State<input id="m-state" value="Maharashtra" placeholder="e.g. Maharashtra"></label>
+        <label>District (optional)<input id="m-district" placeholder="e.g. Pune"></label>
+        <label>Commodity (optional)<input id="m-crop" placeholder="e.g. Soyabean"></label>
+        <button class="btn" type="button" id="load-mandi">Fetch mandi prices</button>
+        <p class="tiny" id="mandi-status" role="status">Ready to fetch reported market records.</p>
+        <div class="table-wrap" id="mandi-output"></div>
+        <p class="tiny">Source: data.gov.in. Prices are reported observations, not guaranteed offers. Check the date and market before making a decision.</p>
+      </article>
+      <article class="card" style="gap:10px">
+        <h3>🌦️ Current weather</h3>
+        <label>Town / city<input id="weather-place" value="Pune" placeholder="e.g. Pune"></label>
+        <button class="btn" type="button" id="load-weather">Get current weather</button>
+        <p class="tiny" id="weather-status" role="status">Ready to fetch current conditions.</p>
+        <div id="weather-output"></div>
+        <p class="tiny">Source: Open-Meteo. Weather is not a direct measurement of grain moisture or warehouse conditions.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="problem">
+  <div class="wrap">
+    <h2 data-i18n="probTitle"></h2>
+    <p class="muted" style="max-width:42em;margin-top:8px" data-i18n="probLead"></p>
+    <div class="cols">
+      <div class="card"><p class="big">₹92,651 <span data-i18n="crore"></span></p><p data-i18n="statText"></p><p class="tiny" data-i18n="statNote"></p></div>
+      <div class="card"><h3 data-i18n="p1t"></h3><p data-i18n="p1d"></p></div>
+      <div class="card"><h3 data-i18n="p2t"></h3><p data-i18n="p2d"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <h2 data-i18n="howTitle"></h2>
+    <div class="cols">
+      <div class="card step"><b data-i18n="step1"></b><h3 data-i18n="s1t"></h3><p data-i18n="s1d"></p></div>
+      <div class="card step"><b data-i18n="step2"></b><h3 data-i18n="s2t"></h3><p data-i18n="s2d"></p></div>
+      <div class="card step"><b data-i18n="step3"></b><h3 data-i18n="s3t"></h3><p data-i18n="s3d"></p></div>
+      <div class="card step"><b data-i18n="step4"></b><h3 data-i18n="s4t"></h3><p data-i18n="s4d"></p></div>
+    </div>
+    <p class="note" data-i18n="fullNote"></p>
+  </div>
+</section>
 </main>
-<footer><div class="wrap foot"><div><a class="brand" href="#home"><span class="logo">🌱</span>KisanSetu</a><div style="margin-top:8px">Store smart. Sell right.</div></div><div>Concept by Mukta Pokharkar · Team Go Green<br>Ratan Tata Maharashtra Skill Tech University, Mumbai</div><div>Student project prototype · 2026</div></div></footer>
+
+<footer>
+  <div class="wrap">
+    <p class="brand" style="justify-content:center">KisanSetu</p>
+    <p class="muted" data-i18n="footTag"></p>
+    <p class="tiny" style="margin-top:8px"><span data-i18n="footBy"></span><br><span data-i18n="footUni"></span><br><span data-i18n="footProto"></span></p>
+  </div>
+</footer>
+
 <script>
-const panels=[...document.querySelectorAll('.tool-panel')];
-function openPanel(name){panels.forEach(p=>p.classList.toggle('active',p.id==='panel-'+name));document.getElementById('panel-'+name).scrollIntoView({behavior:'smooth',block:'nearest'});}
-document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openPanel(b.dataset.open)));
-document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('.tool-panel').classList.remove('active')));
-const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');
-document.getElementById('calculate').addEventListener('click',()=>{
- const qty=+document.getElementById('qty').value,today=+document.getElementById('today').value,future=+document.getElementById('future').value,weeks=+document.getElementById('weeks').value,rent=+document.getElementById('rent').value,shrink=+document.getElementById('shrink').value;
- const out=document.getElementById('hold-result');
- if(!(qty>0&&today>0&&future>0&&weeks>0&&rent>=0&&shrink>=0&&shrink<=100)){out.className='result show';out.innerHTML='<strong>Please check your inputs.</strong><p>Enter positive quantity and prices, and a shrinkage percentage from 0 to 100.</p>';return;}
- const now=qty*today,kept=qty*(1-shrink/100),later=kept*future,storage=qty*rent*weeks,net=later-storage,delta=net-now,breakEven=(now+storage)/kept;
- out.className='result show';out.innerHTML=`<strong>${delta>0?'Waiting may be worth considering':'Selling today may be financially safer in this scenario'}</strong><p>Sell today: <b>${fmt(now)}</b></p><p>Estimated value after shrinkage: <b>${fmt(later)}</b> · Storage cost: <b>${fmt(storage)}</b></p><p>Estimated net if waiting: <b>${fmt(net)}</b></p><p>Break-even future price: <b>${fmt(breakEven)} per quintal</b></p><p>${delta>=0?'Illustrative difference in favour of waiting: ':'Illustrative difference versus selling today: '}${fmt(Math.abs(delta))}. This is not a forecast.</p>`;
-});
-let warehouses=[];
-async function renderWarehouses(){const list=document.getElementById('warehouse-list');list.innerHTML='<p>Loading verified warehouse listings…</p>';try{const response=await fetch('/api/warehouses');const data=await response.json();if(!response.ok)throw new Error(data.error||'Warehouse service unavailable');warehouses=data.records||[];const type=document.getElementById('wtype').value;const items=warehouses.filter(w=>type==='all'||w.storage_type===type);list.innerHTML=items.length?items.map(w=>`<div class="warehouse"><div><h4>${escapeHTML(w.name||'Warehouse')}</h4><p>${escapeHTML([w.storage_type,w.district,w.state].filter(Boolean).join(' · '))}</p><p>${escapeHTML(w.crops||'Crop details not provided')} · Capacity: ${w.capacity_quintals??'Not listed'} qtl</p><p>Verified listing · Updated: ${w.updated_at?new Date(w.updated_at).toLocaleDateString('en-IN'):'Date not listed'}</p><p>${escapeHTML(w.contact||'Contact not provided')}</p></div><b>${w.rent_per_quintal_week!=null?'₹'+w.rent_per_quintal_week+' / qtl / week':'Rent on request'}</b></div>`).join(''):'<p>No verified warehouse listings are available yet. We will show listings here after they are added and verified.</p>';}catch(e){list.innerHTML=`<div class="status error">${escapeHTML(e.message)} Add Supabase settings and verified warehouse records to enable this section.</div>`;}}
-function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-document.getElementById('wtype').addEventListener('change',renderWarehouses);document.getElementById('enwr').addEventListener('change',renderWarehouses);renderWarehouses();
-document.getElementById('check-risk').addEventListener('click',()=>{
- const m=+document.getElementById('moisture').value,t=+document.getElementById('temp').value,h=+document.getElementById('humidity').value,c=document.getElementById('riskcrop').value;let score=0,notes=[];
- if([m,t,h].some(v=>!Number.isFinite(v))||m<0||m>100||h<0||h>100||t< -10||t>80){const o=document.getElementById('risk-result');o.className='result show';o.innerHTML='<strong>Please enter valid readings.</strong><p>Moisture and humidity should be 0–100%; temperature should be between -10°C and 80°C.</p>';return;}
- if(m>(c==='onion'?85:c==='grain'?13:15)){score+=2;notes.push('Check crop-specific moisture guidance and avoid storing produce when conditions are unsuitable.');}
- if(t>30){score++;notes.push('High temperature can speed deterioration; improve ventilation or use suitable temperature control.');}
- if(h>70){score++;notes.push('High relative humidity may increase mould or spoilage risk for some crops; check ventilation and moisture.');}
- const level=score>=3?'Higher':score>=1?'Moderate':'Lower';if(!notes.length)notes.push('Keep checking readings regularly and inspect the crop for odour, mould, insects or unusual changes.');
- const o=document.getElementById('risk-result');o.className='result show';o.innerHTML=`<strong>${level} indicative risk</strong><p>${notes.join(' ')}</p><p>Use this as a basic awareness prompt only. It is not a validated crop-specific risk model.</p>`;
-});
+(function () {
+  'use strict';
+  /* ---------------- translations ---------------- */
+  var I = {
+  en: {
+    eyebrow:'Post-harvest loss · Storage · Price protection', title:'Store smart. Sell right.',
+    lead:'KisanSetu helps farmers compare selling today with waiting, find storage options, and understand crop spoilage risks — before making the next big decision.',
+    phoneNote:'Works on any phone browser — no app needed.',
+    slipTitle:'Advice slip · sample', sellToday:'Sell today', waitN:'Wait {n} weeks', estDiff:'Estimated difference',
+    slipQty:'{q} quintals · illustrative example', slipNote:'Example only — actual outcomes depend on market price, storage cost and crop loss.',
+    tabCalc:'Hold or sell', tabWh:'Find storage', tabSpoil:'Spoilage risk',
+    crop_Soybean:'Soybean', crop_Wheat:'Wheat', crop_Onion:'Onion', crop_Rice:'Rice', crop_Maize:'Maize',
+    fCrop:'Crop', fQty:'Quantity (quintals)', fPriceToday:'Price today (₹ / quintal)', fPriceLater:'Expected price later (₹ / quintal)',
+    fWeeks:'Waiting period (weeks)', fStorage:'Storage cost (₹ / quintal / week)', fLoss:'Expected quantity loss (%)',
+    btnCalc:'Calculate', calcHint:'Starting values are examples. Replace them with your own crop, quantity and prices.',
+    errCalc:'Please enter valid numbers: quantity and prices above zero, loss between 0 and 60.',
+    v_HOLD:'Waiting may pay more', v_SELL:'Selling today looks better', v_MARGINAL:'Too close to call',
+    b_HOLD:'HOLD', b_SELL:'SELL', b_MARGINAL:'CLOSE',
+    m_HOLD:'On these numbers, waiting could pay more than selling today, even after storage cost and quantity loss.',
+    m_MARGINAL:'The difference is small. A small fall in the later price, or higher spoilage, would erase the gain. Selling now avoids that risk.',
+    m_SELL:'On these numbers, selling today gives more than waiting. The expected later price does not cover storage cost and quantity loss.',
+    rWait:'Wait {n} weeks (after costs)', breakEven:'Break-even price:', beText:'{p} per quintal ({pct}% above today\'s price). Below this later price, waiting loses money.',
+    beNA:'not reachable with this loss', detail:'Storage cost {s} · {q} quintals lost',
+    whatIf:'What if the later price is different?', thChange:'Later price change', thLater:'Later price', thDiff:'Difference vs selling today',
+    calcDisclaimer:'Simple estimate. Excludes transport, loan interest, taxes, quality discounts and the uncertainty of future prices.',
+    note_Soybean:'Keep moisture near 12% or below and watch for pests and heat in storage.',
+    note_Wheat:'Dry grain (about 12% moisture or below) stores well; check for insects regularly.',
+    note_Onion:'Onions shrink and sprout in humid, warm stores. Ventilation matters more than anything else.',
+    note_Rice:'Paddy and rice need low moisture and protection from damp and insects.',
+    note_Maize:'Maize is prone to moulds if not dried well. Dry thoroughly before storing.',
+    copyBtn:'Copy result to share', copied:'Copied', copyManual:'Select the text below and copy it:',
+    sumLine:'KisanSetu · {crop} · {q} quintals',
+    fState:'State', fDistrict:'District', fType:'Storage type', fEnwr:'e-NWR support', allStates:'All states', allDistricts:'All districts', allTypes:'All types', anyCrop:'Any crop',
+    typeWarehouse:'Warehouse', typeCold:'Cold storage', anyOpt:'Any', enwrYes:'Supported', enwrNo:'Not listed',
+    whCount:'{n} listings found', whNone:'No listings match. Try removing a filter.',
+    capacity:'{n} MT', rent:'{n} / quintal / month', crops:'Crops', sampleTag:'Sample record — not a real facility',
+    whNote:'These are demo records. Real listings with verified contacts need the full KisanSetu server version. Always confirm capacity, rent and crop suitability directly with a facility.',
+    fMoist:'Crop moisture (%)', fTemp:'Storage temperature (°C)', fHum:'Relative humidity (%)', fCropType:'Crop type',
+    ct_grain:'Grain / pulses', ct_produce:'Onion / produce', ct_other:'Other crop', btnSpoil:'Check risk',
+    errSpoil:'Enter moisture 0–100, temperature −20 to 70, humidity 0–100.',
+    r_LOW:'Low risk', r_MEDIUM:'Medium risk', r_HIGH:'High risk',
+    h_LOW:'Low risk on these readings.', h_MEDIUM:'Moderate risk. Some readings need attention.', h_HIGH:'High risk. Spoilage losses are likely if conditions stay like this.',
+    n_moisture:'Crop moisture', n_temperature:'Storage temperature', n_humidity:'Relative humidity',
+    f_ok:'{name} is within the usual safe range (up to {safe}{unit}).',
+    f_watch:'{name} is above the usual safe level of {safe}{unit}. {hint}',
+    f_high:'{name} is well above the usual safe level of {safe}{unit}. {hint}',
+    hint_moisture_grain:'Grain above about 12% moisture invites mould and insects.', hint_moisture_produce:'Surface or bulb wetness encourages rot and sprouting.', hint_moisture_other:'Lower moisture is safer for most dry crops.',
+    hint_temperature_grain:'Warm stores speed up insect breeding and quality loss.', hint_temperature_produce:'Heat shortens shelf life; good airflow helps.', hint_temperature_other:'Cooler storage generally preserves quality longer.',
+    hint_humidity_grain:'Humid air lets grain reabsorb moisture.', hint_humidity_produce:'High humidity causes sprouting and neck rot in onions.', hint_humidity_other:'Keep humidity low and air moving.',
+    whatDo:'What you can do',
+    tip1:'Dry the produce further before storing, and avoid storing freshly harvested, damp lots.',
+    tip2:'Improve ventilation, keep stacks off the floor and away from walls, and keep the store dry.',
+    tip3:'Store in the coolest, shaded part of the building or consider a cold storage or warehouse with temperature control.',
+    tip4:'Inspect stored lots regularly for insects, mould and heating, and move affected bags first.',
+    tip5:'Consider selling sooner or shifting to better storage rather than waiting.',
+    tip6:'Conditions look reasonable. Keep checking regularly, especially during rain or heat waves.',
+    spoilDisclaimer:'Illustrative guidance only. Safe limits vary by crop, variety, duration and storage method. Check local agricultural guidance for real decisions.',
+    probTitle:'Farmers can lose value twice.', probLead:'When many farmers harvest at once, prices can fall. Without safe, nearby storage, crops may spoil before a better selling opportunity arrives.',
+    crore:'crore', statText:'Estimated annual value of harvest and post-harvest losses of major produce in India, cited in the project presentation (ICAR-CIPHET, 2015).', statNote:'Historical estimate, not a current figure.',
+    p1t:'Harvest at the same time', p1d:'Market arrivals rise and prices may drop.', p2t:'Storage is hard to access', p2d:'Heat, moisture and pests can reduce crop quality.',
+    howTitle:'From data to decision', step1:'STEP 1', step2:'STEP 2', step3:'STEP 3', step4:'STEP 4',
+    s1t:'Bring data together', s1d:'Market prices, weather and warehouse listings can inform a decision.',
+    s2t:'Check the options', s2d:'Compare possible future prices, costs and storage risks.',
+    s3t:'Get simple advice', s3d:'See a hold-or-sell comparison, break-even price and risk tips.',
+    s4t:'Reach farmers', s4d:'Future versions could add voice and alerts.',
+    fullNote:'The calculator and spoilage check run in your browser. Mandi prices and verified warehouse records use KisanSetu server endpoints; live availability depends on external services and database configuration. Weather is fetched from Open-Meteo.',
+    footTag:'Store smart. Sell right.', footBy:'Concept by Mukta Pokharkar · Team Go Green', footUni:'Ratan Tata Maharashtra Skill Tech University, Mumbai', footProto:'Student project prototype · 2026'
+  },
+  hi: {
+    eyebrow:'कटाई के बाद का नुकसान · भंडारण · दाम की सुरक्षा', title:'सोच-समझकर रखें, सही दाम पर बेचें।',
+    lead:'किसानसेतु किसानों को यह तुलना करने में मदद करता है कि आज बेचना बेहतर है या इंतज़ार करना, भंडारण के विकल्प खोजने में, और फसल खराब होने के जोखिम समझने में — अगला बड़ा फ़ैसला लेने से पहले।',
+    phoneNote:'किसी भी फ़ोन ब्राउज़र पर चलता है — ऐप की ज़रूरत नहीं।',
+    slipTitle:'सलाह पर्ची · नमूना', sellToday:'आज बेचें', waitN:'{n} हफ़्ते रुकें', estDiff:'अनुमानित अंतर',
+    slipQty:'{q} क्विंटल · उदाहरण', slipNote:'सिर्फ़ उदाहरण — असली नतीजे बाज़ार भाव, भंडारण खर्च और फसल के नुकसान पर निर्भर करते हैं।',
+    tabCalc:'रखें या बेचें', tabWh:'भंडारण खोजें', tabSpoil:'खराब होने का जोखिम',
+    crop_Soybean:'सोयाबीन', crop_Wheat:'गेहूँ', crop_Onion:'प्याज़', crop_Rice:'चावल', crop_Maize:'मक्का',
+    fCrop:'फसल', fQty:'मात्रा (क्विंटल)', fPriceToday:'आज का भाव (₹ / क्विंटल)', fPriceLater:'बाद में संभावित भाव (₹ / क्विंटल)',
+    fWeeks:'इंतज़ार की अवधि (हफ़्ते)', fStorage:'भंडारण खर्च (₹ / क्विंटल / हफ़्ता)', fLoss:'मात्रा में अनुमानित नुकसान (%)',
+    btnCalc:'हिसाब लगाएँ', calcHint:'शुरुआती आँकड़े उदाहरण हैं। इन्हें अपनी फसल, मात्रा और भाव से बदलें।',
+    errCalc:'कृपया सही संख्याएँ भरें: मात्रा और भाव शून्य से ऊपर, नुकसान 0 से 60 के बीच।',
+    v_HOLD:'रुकने पर ज़्यादा मिल सकता है', v_SELL:'आज बेचना बेहतर दिखता है', v_MARGINAL:'फ़र्क बहुत कम है',
+    b_HOLD:'रुकें', b_SELL:'बेचें', b_MARGINAL:'बराबर',
+    m_HOLD:'इन आँकड़ों के हिसाब से, भंडारण खर्च और मात्रा के नुकसान के बाद भी रुकने पर आज बेचने से ज़्यादा मिल सकता है।',
+    m_MARGINAL:'फ़र्क बहुत कम है। बाद के भाव में थोड़ी गिरावट या ज़्यादा खराबी से यह फ़ायदा खत्म हो सकता है। अभी बेचने से यह जोखिम नहीं रहता।',
+    m_SELL:'इन आँकड़ों के हिसाब से आज बेचने पर इंतज़ार से ज़्यादा मिलता है। बाद का संभावित भाव भंडारण खर्च और मात्रा के नुकसान को पूरा नहीं करता।',
+    rWait:'{n} हफ़्ते रुकें (खर्च के बाद)', breakEven:'बराबरी का भाव:', beText:'{p} प्रति क्विंटल (आज के भाव से {pct}% ऊपर)। बाद का भाव इससे कम रहा तो रुकने में घाटा होगा।',
+    beNA:'इतने नुकसान पर यह संभव नहीं', detail:'भंडारण खर्च {s} · {q} क्विंटल मात्रा का नुकसान',
+    whatIf:'अगर बाद का भाव अलग रहा तो?', thChange:'बाद के भाव में बदलाव', thLater:'बाद का भाव', thDiff:'आज बेचने से अंतर',
+    calcDisclaimer:'सरल अनुमान। इसमें ढुलाई, कर्ज़ का ब्याज, कर, गुणवत्ता में कटौती और भविष्य के भावों की अनिश्चितता शामिल नहीं है।',
+    note_Soybean:'नमी 12% या उससे कम रखें और भंडारण में कीड़ों व गर्मी पर नज़र रखें।',
+    note_Wheat:'सूखा अनाज (लगभग 12% या कम नमी) अच्छा टिकता है; कीड़ों की नियमित जाँच करें।',
+    note_Onion:'नमी और गर्मी वाले गोदाम में प्याज़ सिकुड़ता और अंकुरित होता है। हवा का आना-जाना सबसे ज़्यादा मायने रखता है।',
+    note_Rice:'धान और चावल को कम नमी और सीलन व कीड़ों से बचाव चाहिए।',
+    note_Maize:'ठीक से न सुखाने पर मक्के में फफूँद लग जाती है। रखने से पहले अच्छी तरह सुखाएँ।',
+    copyBtn:'नतीजा शेयर के लिए कॉपी करें', copied:'कॉपी हो गया', copyManual:'नीचे का लिखा चुनकर कॉपी करें:',
+    sumLine:'किसानसेतु · {crop} · {q} क्विंटल',
+    fState:'राज्य', fDistrict:'ज़िला', fType:'भंडारण का प्रकार', fEnwr:'e-NWR सुविधा', allStates:'सभी राज्य', allDistricts:'सभी ज़िले', allTypes:'सभी प्रकार', anyCrop:'कोई भी फसल',
+    typeWarehouse:'गोदाम', typeCold:'कोल्ड स्टोरेज', anyOpt:'कोई भी', enwrYes:'उपलब्ध', enwrNo:'सूचीबद्ध नहीं',
+    whCount:'{n} सूचियाँ मिलीं', whNone:'कोई सूची नहीं मिली। कोई फ़िल्टर हटाकर देखें।',
+    capacity:'{n} मीट्रिक टन', rent:'{n} / क्विंटल / माह', crops:'फसलें', sampleTag:'नमूना प्रविष्टि — असली सुविधा नहीं',
+    whNote:'ये डेमो प्रविष्टियाँ हैं। सत्यापित संपर्क वाली असली सूचियाँ किसानसेतु के पूरे सर्वर संस्करण में ही मिलेंगी। क्षमता, किराया और फसल की उपयुक्तता हमेशा सीधे सुविधा से पक्की करें।',
+    fMoist:'फसल की नमी (%)', fTemp:'भंडारण का तापमान (°C)', fHum:'सापेक्ष आर्द्रता (%)', fCropType:'फसल का प्रकार',
+    ct_grain:'अनाज / दालें', ct_produce:'प्याज़ / सब्ज़ी-फल', ct_other:'अन्य फसल', btnSpoil:'जोखिम जाँचें',
+    errSpoil:'नमी 0–100, तापमान −20 से 70, आर्द्रता 0–100 के बीच भरें।',
+    r_LOW:'कम जोखिम', r_MEDIUM:'मध्यम जोखिम', r_HIGH:'ज़्यादा जोखिम',
+    h_LOW:'इन रीडिंग पर जोखिम कम है।', h_MEDIUM:'मध्यम जोखिम। कुछ रीडिंग पर ध्यान देना ज़रूरी है।', h_HIGH:'ज़्यादा जोखिम। ऐसे हालात रहे तो फसल खराब होने से नुकसान की संभावना है।',
+    n_moisture:'फसल की नमी', n_temperature:'भंडारण का तापमान', n_humidity:'सापेक्ष आर्द्रता',
+    f_ok:'{name} सामान्य सुरक्षित सीमा के भीतर है ({safe}{unit} तक)।',
+    f_watch:'{name} सामान्य सुरक्षित स्तर {safe}{unit} से ऊपर है। {hint}',
+    f_high:'{name} सामान्य सुरक्षित स्तर {safe}{unit} से काफ़ी ऊपर है। {hint}',
+    hint_moisture_grain:'लगभग 12% से ज़्यादा नमी वाला अनाज फफूँद और कीड़ों को बुलावा देता है।', hint_moisture_produce:'ऊपरी सतह या कंद के गीलेपन से सड़न और अंकुरण होता है।', hint_moisture_other:'ज़्यादातर सूखी फसलों के लिए कम नमी ज़्यादा सुरक्षित है।',
+    hint_temperature_grain:'गर्म गोदाम में कीड़े तेज़ी से बढ़ते हैं और गुणवत्ता गिरती है।', hint_temperature_produce:'गर्मी से टिकाऊपन घटता है; अच्छा हवादार इंतज़ाम मदद करता है।', hint_temperature_other:'ठंडी जगह में भंडारण से गुणवत्ता आम तौर पर ज़्यादा समय टिकती है।',
+    hint_humidity_grain:'नम हवा में अनाज फिर से नमी सोख लेता है।', hint_humidity_produce:'ज़्यादा आर्द्रता से प्याज़ में अंकुरण और गर्दन सड़न होती है।', hint_humidity_other:'आर्द्रता कम रखें और हवा चलती रहने दें।',
+    whatDo:'आप क्या कर सकते हैं',
+    tip1:'रखने से पहले उपज को और सुखाएँ, और ताज़ी कटी नम उपज को सीधे न रखें।',
+    tip2:'हवा का आना-जाना बढ़ाएँ, बोरियाँ ज़मीन और दीवार से दूर रखें, और गोदाम सूखा रखें।',
+    tip3:'इमारत के सबसे ठंडे, छायादार हिस्से में रखें, या तापमान-नियंत्रित गोदाम/कोल्ड स्टोरेज पर विचार करें।',
+    tip4:'रखे हुए माल में कीड़े, फफूँद और गर्मी की नियमित जाँच करें, और प्रभावित बोरियाँ पहले निकालें।',
+    tip5:'इंतज़ार करने के बजाय जल्दी बेचने या बेहतर भंडारण में ले जाने पर विचार करें।',
+    tip6:'हालात ठीक दिखते हैं। नियमित जाँच करते रहें, ख़ासकर बारिश या लू के दिनों में।',
+    spoilDisclaimer:'केवल उदाहरण के लिए मार्गदर्शन। सुरक्षित सीमाएँ फसल, किस्म, अवधि और भंडारण के तरीके पर निर्भर करती हैं। असली फ़ैसलों के लिए स्थानीय कृषि सलाह लें।',
+    probTitle:'किसान दो बार नुकसान उठा सकते हैं।', probLead:'जब बहुत से किसान एक साथ कटाई करते हैं, तो भाव गिर सकते हैं। पास में सुरक्षित भंडारण न हो तो बेहतर भाव आने से पहले फसल खराब हो सकती है।',
+    crore:'करोड़', statText:'भारत में प्रमुख उपज के कटाई और कटाई-उपरांत नुकसान का अनुमानित वार्षिक मूल्य, जैसा परियोजना प्रस्तुति में उद्धृत है (ICAR-CIPHET, 2015)।', statNote:'यह पुराना अनुमान है, मौजूदा आँकड़ा नहीं।',
+    p1t:'एक ही समय पर कटाई', p1d:'मंडी में आवक बढ़ती है और भाव गिर सकते हैं।', p2t:'भंडारण तक पहुँच मुश्किल', p2d:'गर्मी, नमी और कीड़े फसल की गुणवत्ता घटा सकते हैं।',
+    howTitle:'आँकड़ों से फ़ैसले तक', step1:'चरण 1', step2:'चरण 2', step3:'चरण 3', step4:'चरण 4',
+    s1t:'जानकारी एक जगह लाएँ', s1d:'मंडी भाव, मौसम और गोदामों की सूची फ़ैसले में मदद करती हैं।',
+    s2t:'विकल्प जाँचें', s2d:'संभावित भावों, खर्च और भंडारण के जोखिम की तुलना करें।',
+    s3t:'सरल सलाह पाएँ', s3d:'रखें-या-बेचें की तुलना, बराबरी का भाव और जोखिम के सुझाव देखें।',
+    s4t:'किसानों तक पहुँचें', s4d:'आगे के संस्करणों में आवाज़ और अलर्ट जोड़े जा सकते हैं।',
+    fullNote:'कैलकुलेटर और खराबी जांच ब्राउज़र में चलते हैं। मंडी भाव और सत्यापित गोदाम रिकॉर्ड KisanSetu सर्वर से आते हैं; उपलब्धता बाहरी सेवाओं और डेटाबेस सेटिंग पर निर्भर है। मौसम Open-Meteo से मिलता है।',
+    footTag:'सोच-समझकर रखें, सही दाम पर बेचें।', footBy:'परिकल्पना: मुक्ता पोखरकर · टीम गो ग्रीन', footUni:'रतन टाटा महाराष्ट्र स्किल टेक विश्वविद्यालय, मुंबई', footProto:'छात्र परियोजना प्रोटोटाइप · 2026'
+  },
+  mr: {
+    eyebrow:'काढणीनंतरचे नुकसान · साठवणूक · भावाचे संरक्षण', title:'हुशारीने साठवा, योग्य भावात विका.',
+    lead:'किसानसेतू शेतकऱ्यांना आज विकावे की थांबावे याची तुलना करण्यात, साठवणुकीचे पर्याय शोधण्यात आणि पीक खराब होण्याचे धोके समजून घेण्यात मदत करते — पुढचा मोठा निर्णय घेण्यापूर्वी.',
+    phoneNote:'कोणत्याही फोन ब्राउझरवर चालते — अ‍ॅपची गरज नाही.',
+    slipTitle:'सल्ला पावती · नमुना', sellToday:'आज विका', waitN:'{n} आठवडे थांबा', estDiff:'अंदाजे फरक',
+    slipQty:'{q} क्विंटल · उदाहरण', slipNote:'फक्त उदाहरण — प्रत्यक्ष निकाल बाजारभाव, साठवणूक खर्च आणि पिकाच्या नुकसानावर अवलंबून असतो.',
+    tabCalc:'थांबावे की विकावे', tabWh:'साठवणूक शोधा', tabSpoil:'खराब होण्याचा धोका',
+    crop_Soybean:'सोयाबीन', crop_Wheat:'गहू', crop_Onion:'कांदा', crop_Rice:'तांदूळ', crop_Maize:'मका',
+    fCrop:'पीक', fQty:'प्रमाण (क्विंटल)', fPriceToday:'आजचा भाव (₹ / क्विंटल)', fPriceLater:'नंतरचा अपेक्षित भाव (₹ / क्विंटल)',
+    fWeeks:'थांबण्याचा कालावधी (आठवडे)', fStorage:'साठवणूक खर्च (₹ / क्विंटल / आठवडा)', fLoss:'प्रमाणातील अपेक्षित घट (%)',
+    btnCalc:'हिशोब करा', calcHint:'सुरुवातीची आकडेवारी उदाहरणादाखल आहे. ती तुमच्या पिकाने, प्रमाणाने आणि भावाने बदला.',
+    errCalc:'कृपया योग्य आकडे भरा: प्रमाण व भाव शून्यापेक्षा जास्त, घट 0 ते 60 दरम्यान.',
+    v_HOLD:'थांबल्यास जास्त मिळू शकते', v_SELL:'आज विकणे अधिक चांगले दिसते', v_MARGINAL:'फरक फारच कमी आहे',
+    b_HOLD:'थांबा', b_SELL:'विका', b_MARGINAL:'जवळपास सारखे',
+    m_HOLD:'या आकडेवारीनुसार, साठवणूक खर्च आणि प्रमाणातील घट धरूनही थांबल्यास आज विकण्यापेक्षा जास्त मिळू शकते.',
+    m_MARGINAL:'फरक फारच कमी आहे. नंतरच्या भावात थोडी घसरण झाली किंवा खराबी वाढली तर हा फायदा संपू शकतो. आता विकल्यास हा धोका राहत नाही.',
+    m_SELL:'या आकडेवारीनुसार आज विकल्यास थांबण्यापेक्षा जास्त मिळते. नंतरचा अपेक्षित भाव साठवणूक खर्च आणि प्रमाणातील घट भरून काढत नाही.',
+    rWait:'{n} आठवडे थांबा (खर्चानंतर)', breakEven:'बरोबरीचा भाव:', beText:'{p} प्रति क्विंटल (आजच्या भावापेक्षा {pct}% जास्त). नंतरचा भाव यापेक्षा कमी राहिल्यास थांबण्यात तोटा होईल.',
+    beNA:'एवढ्या घटीत हे शक्य नाही', detail:'साठवणूक खर्च {s} · {q} क्विंटल प्रमाणात घट',
+    whatIf:'नंतरचा भाव वेगळा राहिला तर?', thChange:'नंतरच्या भावात बदल', thLater:'नंतरचा भाव', thDiff:'आज विकण्याशी फरक',
+    calcDisclaimer:'सोपा अंदाज. यात वाहतूक, कर्जावरील व्याज, कर, प्रतवारीतील कपात आणि भविष्यातील भावांची अनिश्चितता धरलेली नाही.',
+    note_Soybean:'ओलावा 12% किंवा त्याहून कमी ठेवा आणि साठवणुकीत किडी व उष्णतेवर लक्ष ठेवा.',
+    note_Wheat:'कोरडे धान्य (सुमारे 12% किंवा कमी ओलावा) चांगले टिकते; किडींची नियमित तपासणी करा.',
+    note_Onion:'दमट व उष्ण गोदामात कांदा आक्रसतो आणि त्याला कोंब फुटतात. हवा खेळती राहणे सर्वात महत्त्वाचे.',
+    note_Rice:'भात व तांदळाला कमी ओलावा आणि दमटपणा व किडींपासून संरक्षण हवे.',
+    note_Maize:'नीट न वाळवल्यास मक्याला बुरशी लागते. साठवण्यापूर्वी चांगले वाळवा.',
+    copyBtn:'निकाल शेअर करण्यासाठी कॉपी करा', copied:'कॉपी झाले', copyManual:'खालील मजकूर निवडून कॉपी करा:',
+    sumLine:'किसानसेतू · {crop} · {q} क्विंटल',
+    fState:'राज्य', fDistrict:'जिल्हा', fType:'साठवणुकीचा प्रकार', fEnwr:'e-NWR सुविधा', allStates:'सर्व राज्ये', allDistricts:'सर्व जिल्हे', allTypes:'सर्व प्रकार', anyCrop:'कोणतेही पीक',
+    typeWarehouse:'गोदाम', typeCold:'कोल्ड स्टोरेज', anyOpt:'कोणतेही', enwrYes:'उपलब्ध', enwrNo:'नोंद नाही',
+    whCount:'{n} नोंदी सापडल्या', whNone:'एकही नोंद जुळली नाही. एखादा फिल्टर काढून पाहा.',
+    capacity:'{n} मीट्रिक टन', rent:'{n} / क्विंटल / महिना', crops:'पिके', sampleTag:'नमुना नोंद — खरी सुविधा नाही',
+    whNote:'या डेमो नोंदी आहेत. पडताळलेल्या संपर्कांसह खऱ्या नोंदी किसानसेतूच्या पूर्ण सर्व्हर आवृत्तीतच मिळतील. क्षमता, भाडे आणि पिकाची योग्यता नेहमी थेट सुविधेकडे खात्री करून घ्या.',
+    fMoist:'पिकातील ओलावा (%)', fTemp:'साठवणुकीचे तापमान (°C)', fHum:'सापेक्ष आर्द्रता (%)', fCropType:'पिकाचा प्रकार',
+    ct_grain:'धान्य / कडधान्ये', ct_produce:'कांदा / भाजीपाला-फळे', ct_other:'इतर पीक', btnSpoil:'धोका तपासा',
+    errSpoil:'ओलावा 0–100, तापमान −20 ते 70, आर्द्रता 0–100 दरम्यान भरा.',
+    r_LOW:'कमी धोका', r_MEDIUM:'मध्यम धोका', r_HIGH:'जास्त धोका',
+    h_LOW:'या नोंदींवर धोका कमी आहे.', h_MEDIUM:'मध्यम धोका. काही नोंदींकडे लक्ष द्यावे लागेल.', h_HIGH:'जास्त धोका. अशीच स्थिती राहिल्यास पीक खराब होऊन नुकसान होण्याची शक्यता आहे.',
+    n_moisture:'पिकातील ओलावा', n_temperature:'साठवणुकीचे तापमान', n_humidity:'सापेक्ष आर्द्रता',
+    f_ok:'{name} सामान्य सुरक्षित मर्यादेत आहे ({safe}{unit} पर्यंत).',
+    f_watch:'{name} सामान्य सुरक्षित पातळी {safe}{unit} पेक्षा जास्त आहे. {hint}',
+    f_high:'{name} सामान्य सुरक्षित पातळी {safe}{unit} पेक्षा खूपच जास्त आहे. {hint}',
+    hint_moisture_grain:'सुमारे 12% पेक्षा जास्त ओलावा असलेल्या धान्याला बुरशी व किडी लागतात.', hint_moisture_produce:'पृष्ठभागावरील किंवा कंदावरील ओलसरपणामुळे सडणे आणि कोंब फुटणे वाढते.', hint_moisture_other:'बहुतेक कोरड्या पिकांसाठी कमी ओलावा अधिक सुरक्षित असतो.',
+    hint_temperature_grain:'उष्ण गोदामात किडी झपाट्याने वाढतात आणि दर्जा घसरतो.', hint_temperature_produce:'उष्णतेमुळे टिकण्याचा कालावधी कमी होतो; हवा खेळती ठेवल्याने मदत होते.', hint_temperature_other:'थंड जागी साठवणूक केल्यास दर्जा सहसा जास्त काळ टिकतो.',
+    hint_humidity_grain:'दमट हवेत धान्य पुन्हा ओलावा शोषून घेते.', hint_humidity_produce:'जास्त आर्द्रतेमुळे कांद्याला कोंब फुटतात आणि मानकूज होते.', hint_humidity_other:'आर्द्रता कमी ठेवा आणि हवा खेळती ठेवा.',
+    whatDo:'तुम्ही काय करू शकता',
+    tip1:'साठवण्यापूर्वी माल आणखी वाळवा आणि नुकताच काढलेला ओलसर माल थेट साठवू नका.',
+    tip2:'हवा खेळती ठेवा, पोती जमिनीपासून व भिंतीपासून दूर रचा आणि गोदाम कोरडे ठेवा.',
+    tip3:'इमारतीच्या सर्वात थंड, सावलीच्या भागात साठवा किंवा तापमान नियंत्रित गोदाम/कोल्ड स्टोरेजचा विचार करा.',
+    tip4:'साठवलेल्या मालात किडी, बुरशी आणि उष्णता आहे का हे नियमित तपासा आणि बाधित पोती आधी हलवा.',
+    tip5:'थांबण्याऐवजी लवकर विकण्याचा किंवा चांगल्या साठवणुकीत हलवण्याचा विचार करा.',
+    tip6:'स्थिती समाधानकारक दिसते. नियमित तपासणी करत राहा, विशेषतः पावसात किंवा उष्णतेच्या लाटेत.',
+    spoilDisclaimer:'फक्त उदाहरणादाखल मार्गदर्शन. सुरक्षित मर्यादा पीक, वाण, कालावधी आणि साठवणुकीच्या पद्धतीनुसार बदलतात. खऱ्या निर्णयांसाठी स्थानिक कृषी सल्ला घ्या.',
+    probTitle:'शेतकऱ्यांचे दोनदा नुकसान होऊ शकते.', probLead:'अनेक शेतकरी एकाच वेळी काढणी करतात तेव्हा भाव पडू शकतात. जवळ सुरक्षित साठवणूक नसेल तर चांगली संधी येण्यापूर्वी पीक खराब होऊ शकते.',
+    crore:'कोटी', statText:'भारतातील प्रमुख उत्पादनाच्या काढणी व काढणीनंतरच्या नुकसानाचे अंदाजे वार्षिक मूल्य, प्रकल्प सादरीकरणात दिल्याप्रमाणे (ICAR-CIPHET, 2015).', statNote:'हा जुना अंदाज आहे, सध्याचा आकडा नाही.',
+    p1t:'एकाच वेळी काढणी', p1d:'बाजारात आवक वाढते आणि भाव पडू शकतात.', p2t:'साठवणूक मिळवणे कठीण', p2d:'उष्णता, ओलावा आणि किडी पिकाचा दर्जा कमी करू शकतात.',
+    howTitle:'माहितीपासून निर्णयापर्यंत', step1:'पायरी 1', step2:'पायरी 2', step3:'पायरी 3', step4:'पायरी 4',
+    s1t:'माहिती एकत्र आणा', s1d:'बाजारभाव, हवामान आणि गोदामांच्या याद्या निर्णयात मदत करतात.',
+    s2t:'पर्याय तपासा', s2d:'संभाव्य भाव, खर्च आणि साठवणुकीतील धोके यांची तुलना करा.',
+    s3t:'सोपा सल्ला मिळवा', s3d:'थांबावे की विकावे याची तुलना, बरोबरीचा भाव आणि धोक्याचे सल्ले पाहा.',
+    s4t:'शेतकऱ्यांपर्यंत पोहोचा', s4d:'पुढील आवृत्त्यांत आवाज आणि सूचना (अलर्ट) जोडता येतील.',
+    fullNote:'कॅल्क्युलेटर आणि खराबी तपासणी ब्राउझरमध्ये चालतात. मंडी भाव आणि पडताळलेली गोदाम माहिती KisanSetu सर्व्हरमधून मिळते; उपलब्धता बाह्य सेवा व डेटाबेस सेटिंगवर अवलंबून असते. हवामान Open-Meteo वरून मिळते.',
+    footTag:'हुशारीने साठवा, योग्य भावात विका.', footBy:'संकल्पना: मुक्ता पोखरकर · टीम गो ग्रीन', footUni:'रतन टाटा महाराष्ट्र स्किल टेक विद्यापीठ, मुंबई', footProto:'विद्यार्थी प्रकल्प प्रोटोटाइप · 2026'
+  }};
 
-async function loadMandi(){const status=document.getElementById('mandi-status'),out=document.getElementById('mandi-output');status.className='status';status.textContent='Fetching reported mandi prices…';out.innerHTML='';const q=new URLSearchParams();[['state','m-state'],['district','m-district'],['commodity','m-crop']].forEach(([k,id])=>{const v=document.getElementById(id).value.trim();if(v)q.set(k,v)});try{const r=await fetch('/api/mandi?'+q.toString());const d=await r.json();if(!r.ok)throw new Error(d.error||'Could not fetch market data');const rows=d.records||[];if(!rows.length){status.className='status';status.textContent='No matching records returned. Try a broader crop or district search.';return;}status.className='status ok';status.textContent=`${rows.length} reported records received from ${d.source}. Fetched ${new Date(d.fetchedAt).toLocaleString('en-IN')}.`;out.innerHTML='<table><thead><tr><th>Date</th><th>Market</th><th>Commodity</th><th>Min ₹/qtl</th><th>Max ₹/qtl</th><th>Modal ₹/qtl</th></tr></thead><tbody>'+rows.map(x=>`<tr><td>${escapeHTML(x.arrival_date||'—')}</td><td>${escapeHTML(x.market||'—')}</td><td>${escapeHTML(x.commodity||'—')}</td><td>${escapeHTML(x.min_price||'—')}</td><td>${escapeHTML(x.max_price||'—')}</td><td><button class="btn light use-price" data-price="${Number(x.modal_price)||0}" style="padding:6px 9px">${escapeHTML(x.modal_price||'—')} · Use</button></td></tr>`).join('')+'</tbody></table>';out.querySelectorAll('.use-price').forEach(b=>b.addEventListener('click',()=>{const price=Number(b.dataset.price);if(price>0){document.getElementById('today').value=price;openPanel('hold');document.getElementById('hold-result').classList.remove('show');}}));}catch(e){status.className='status error';status.textContent=e.message;}}
-document.getElementById('load-mandi').addEventListener('click',loadMandi);
-async function loadWeather(){const status=document.getElementById('weather-status'),out=document.getElementById('weather-output'),place=document.getElementById('weather-place').value.trim();if(!place){status.className='status error';status.textContent='Enter a town or city.';return;}status.className='status';status.textContent='Finding location and fetching weather…';out.innerHTML='';try{const geo=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(place)+'&count=1&language=en&format=json');const gd=await geo.json();if(!gd.results?.length)throw new Error('Location not found. Try another town or city.');const loc=gd.results[0];const wr=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m&timezone=auto`);const wd=await wr.json();if(!wr.ok||!wd.current)throw new Error('Weather service did not return current conditions.');const c=wd.current;status.className='status ok';status.textContent=`Current conditions for ${loc.name}${loc.admin1?', '+loc.admin1:''}.`;out.innerHTML=`<div class="stats" style="grid-template-columns:1fr 1fr;margin-top:10px"><div class="stat"><div class="num">${c.temperature_2m}°C</div><p>Temperature</p></div><div class="stat"><div class="num">${c.relative_humidity_2m}%</div><p>Relative humidity</p></div><div class="stat"><div class="num">${c.precipitation} mm</div><p>Precipitation</p></div><div class="stat"><div class="num">${c.wind_speed_10m}</div><p>Wind speed km/h</p></div></div><p class="small-note">Observation time: ${escapeHTML(c.time||'Not supplied')} · Coordinates: ${loc.latitude}, ${loc.longitude}</p>`;document.getElementById('humidity').value=c.relative_humidity_2m;document.getElementById('temp').value=c.temperature_2m;}catch(e){status.className='status error';status.textContent=e.message;}}
-document.getElementById('load-weather').addEventListener('click',loadWeather);
+  /* place names for the demo storage records */
+  var PLACE = {
+    'Maharashtra':{hi:'महाराष्ट्र',mr:'महाराष्ट्र'}, 'Madhya Pradesh':{hi:'मध्य प्रदेश',mr:'मध्य प्रदेश'}, 'Punjab':{hi:'पंजाब',mr:'पंजाब'},
+    'Karnataka':{hi:'कर्नाटक',mr:'कर्नाटक'}, 'Gujarat':{hi:'गुजरात',mr:'गुजरात'}, 'Chhattisgarh':{hi:'छत्तीसगढ़',mr:'छत्तीसगड'},
+    'Latur':{hi:'लातूर',mr:'लातूर'}, 'Nashik':{hi:'नाशिक',mr:'नाशिक'}, 'Pune':{hi:'पुणे',mr:'पुणे'}, 'Akola':{hi:'अकोला',mr:'अकोला'},
+    'Ahmednagar':{hi:'अहमदनगर',mr:'अहमदनगर'}, 'Indore':{hi:'इंदौर',mr:'इंदूर'}, 'Ujjain':{hi:'उज्जैन',mr:'उज्जैन'}, 'Ludhiana':{hi:'लुधियाना',mr:'लुधियाना'},
+    'Hubballi-Dharwad':{hi:'हुबली-धारवाड़',mr:'हुबळी-धारवाड'}, 'Davanagere':{hi:'दावणगेरे',mr:'दावणगेरे'}, 'Bhavnagar':{hi:'भावनगर',mr:'भावनगर'}, 'Raipur':{hi:'रायपुर',mr:'रायपूर'}
+  };
+  /* Real warehouse data is loaded from the verified KisanSetu API. No fictional records are shown. */
+  var WH = [];
 
+  var CROPS = ['Soybean','Wheat','Onion','Rice','Maize'];
+  var SAMPLE = { Soybean:[4800,5400,5], Wheat:[2400,2650,3], Onion:[1800,2400,8], Rice:[2300,2500,4], Maize:[2200,2450,3] };
+
+  /* ---------------- helpers ---------------- */
+  var lang = 'en';
+  function $(s){ return document.querySelector(s); }
+  function $$(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
+  function esc(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function t(k, v){
+    var s = (I[lang] && I[lang][k] != null) ? I[lang][k] : (I.en[k] != null ? I.en[k] : k);
+    if (v) s = s.replace(/\{(\w+)\}/g, function(m, n){ return v[n] != null ? v[n] : m; });
+    return s;
+  }
+  function inr(n){ return (n < 0 ? '−' : '') + '₹' + Math.abs(Math.round(n)).toLocaleString('en-IN'); }
+  function sinr(n){ return (n > 0 ? '+ ' : n < 0 ? '− ' : '') + '₹' + Math.abs(Math.round(n)).toLocaleString('en-IN'); }
+  function fmt(n, d){ return Number(n).toLocaleString('en-IN', { maximumFractionDigits: d == null ? 2 : d }); }
+  function place(name){ return (lang !== 'en' && PLACE[name] && PLACE[name][lang]) || name; }
+  function numVal(id){ var el = $(id); var s = el.value; return s === '' ? NaN : Number(s); }
+
+  /* ---------------- hold or sell ---------------- */
+  function holdOrSell(i){
+    var sellNow = i.qty * i.today;
+    var after = i.qty * (1 - i.loss / 100);
+    var storageTotal = i.qty * i.weeks * i.store;
+    var waitNet = after * i.later - storageTotal;
+    var diff = waitNet - sellNow;
+    var diffPct = sellNow > 0 ? diff / sellNow * 100 : 0;
+    var denom = 1 - i.loss / 100;
+    var be = denom > 0 ? (i.today + i.weeks * i.store) / denom : null;
+    var verdict = diffPct >= 3 ? 'HOLD' : (diffPct <= -1 ? 'SELL' : 'MARGINAL');
+    var scen = [-10,-5,0,5,10].map(function(p){
+      var price = i.later * (1 + p / 100);
+      return { p:p, price:price, diff: after * price - storageTotal - sellNow };
+    });
+    return { i:i, sellNow:sellNow, waitNet:waitNet, diff:diff, storageTotal:storageTotal, lost:i.qty - after,
+             be:be, rise: be == null ? null : (be - i.today) / i.today * 100, verdict:verdict, scen:scen };
+  }
+  var lastCalc = null;
+  function readCalc(){
+    var i = { crop:$('#c-crop').value, qty:numVal('#c-qty'), today:numVal('#c-today'), later:numVal('#c-later'),
+              weeks:numVal('#c-weeks'), store:numVal('#c-store'), loss:numVal('#c-loss') };
+    var ok = [i.qty,i.today,i.later,i.weeks,i.store,i.loss].every(isFinite) && i.qty > 0 && i.today > 0 && i.later > 0 &&
+             i.weeks >= 0 && i.weeks <= 104 && i.store >= 0 && i.loss >= 0 && i.loss <= 60;
+    return ok ? i : null;
+  }
+  function summaryText(r){
+    var i = r.i;
+    return [t('sumLine',{crop:t('crop_'+i.crop), q:fmt(i.qty)}),
+            t('v_'+r.verdict),
+            t('sellToday') + ': ' + inr(r.sellNow),
+            t('rWait',{n:fmt(i.weeks)}) + ': ' + inr(r.waitNet),
+            t('estDiff') + ': ' + sinr(r.diff),
+            t('breakEven') + ' ' + (r.be == null ? t('beNA') : inr(r.be))].join('\n');
+  }
+  function renderCalc(){
+    var box = $('#calcOut');
+    if (!lastCalc){ box.innerHTML = '<p class="err">' + esc(t('errCalc')) + '</p>'; return; }
+    var r = lastCalc, cls = r.verdict.toLowerCase();
+    box.innerHTML =
+      '<div class="verdict"><span class="stamp ' + cls + '">' + esc(t('b_'+r.verdict)) + '</span><h3>' + esc(t('v_'+r.verdict)) + '</h3></div>' +
+      '<p>' + esc(t('m_'+r.verdict)) + '</p>' +
+      '<div class="nums">' +
+        '<div class="num"><span>' + esc(t('sellToday')) + '</span><b>' + inr(r.sellNow) + '</b></div>' +
+        '<div class="num"><span>' + esc(t('rWait',{n:fmt(r.i.weeks)})) + '</span><b>' + inr(r.waitNet) + '</b></div>' +
+        '<div class="num ' + (r.diff >= 0 ? 'pos' : 'neg') + '"><span>' + esc(t('estDiff')) + '</span><b>' + sinr(r.diff) + '</b></div>' +
+      '</div>' +
+      '<p><b>' + esc(t('breakEven')) + '</b> ' + (r.be == null ? esc(t('beNA')) : esc(t('beText',{p:inr(r.be), pct:fmt(r.rise,1)}))) + '</p>' +
+      '<p class="tiny">' + esc(t('detail',{s:inr(r.storageTotal), q:fmt(r.lost)})) + '</p>' +
+      '<h4>' + esc(t('whatIf')) + '</h4>' +
+      '<div class="table-wrap"><table><thead><tr><th>' + esc(t('thChange')) + '</th><th class="r">' + esc(t('thLater')) + '</th><th class="r">' + esc(t('thDiff')) + '</th></tr></thead><tbody>' +
+        r.scen.map(function(s){ return '<tr><td>' + (s.p > 0 ? '+' : s.p < 0 ? '−' : '') + Math.abs(s.p) + '%</td><td class="r">' + inr(s.price) + '</td><td class="r"><b style="color:' + (s.diff >= 0 ? 'var(--green)' : 'var(--red)') + '">' + sinr(s.diff) + '</b></td></tr>'; }).join('') +
+      '</tbody></table></div>' +
+      '<p class="tiny">💡 ' + esc(t('note_'+r.i.crop)) + '</p>' +
+      '<p class="tiny">' + esc(t('calcDisclaimer')) + '</p>' +
+      '<div class="copyrow"><button type="button" class="btn ghost" id="copyBtn">' + esc(t('copyBtn')) + '</button><span class="tiny" id="copyMsg" role="status"></span></div>' +
+      '<div id="copyFallback"></div>';
+    $('#copyBtn').addEventListener('click', function(){
+      var text = summaryText(lastCalc), msg = $('#copyMsg');
+      function manual(){
+        $('#copyFallback').innerHTML = '<p class="tiny">' + esc(t('copyManual')) + '</p><textarea class="fallback" readonly></textarea>';
+        var ta = $('#copyFallback textarea'); ta.value = text; ta.focus(); ta.select();
+      }
+      try {
+        navigator.clipboard.writeText(text).then(function(){ msg.textContent = t('copied'); }, manual);
+      } catch (e) { manual(); }
+    });
+  }
+  function renderHero(){
+    var r = holdOrSell({ crop:'Soybean', qty:40, today:4800, later:5400, weeks:8, store:5, loss:3 });
+    $('#heroCrop').textContent = t('crop_Soybean');
+    $('#heroQty').textContent = t('slipQty',{q:'40'});
+    $('#heroSell').textContent = inr(r.sellNow);
+    $('#heroWaitLbl').textContent = t('waitN',{n:'8'});
+    $('#heroWait').textContent = inr(r.waitNet);
+    $('#heroDiff').textContent = sinr(r.diff);
+    $('#heroTotal').classList.toggle('neg', r.diff < 0);
+    var st = $('#heroStamp'); st.textContent = t('b_'+r.verdict); st.className = 'stamp ' + r.verdict.toLowerCase();
+  }
+
+  /* ---------------- spoilage ---------------- */
+  var PROFILES = {
+    grain:   { moisture:[12,14,'%'], temperature:[25,30,'°C'], humidity:[65,75,'%'] },
+    produce: { moisture:[12,16,'%'], temperature:[30,35,'°C'], humidity:[70,80,'%'] },
+    other:   { moisture:[12,15,'%'], temperature:[25,32,'°C'], humidity:[65,75,'%'] }
+  };
+  var lastSpoil = null;
+  function assess(type, vals){
+    var p = PROFILES[type];
+    var factors = ['moisture','temperature','humidity'].map(function(k){
+      var v = vals[k], safe = p[k][0], warn = p[k][1];
+      var status = v <= safe ? 'ok' : (v <= warn ? 'watch' : 'high');
+      return { key:k, value:v, unit:p[k][2], safe:safe, status:status, points: status === 'ok' ? 0 : status === 'watch' ? 1 : 2 };
+    });
+    var score = factors.reduce(function(a,f){ return a + f.points; }, 0);
+    var anyHigh = factors.some(function(f){ return f.status === 'high'; });
+    var level = (score >= 4 || (anyHigh && score >= 3)) ? 'HIGH' : ((score >= 2 || anyHigh) ? 'MEDIUM' : 'LOW');
+    var by = {}; factors.forEach(function(f){ by[f.key] = f; });
+    var tips = [];
+    if (by.moisture.status !== 'ok') tips.push('tip1');
+    if (by.humidity.status !== 'ok') tips.push('tip2');
+    if (by.temperature.status !== 'ok') tips.push('tip3');
+    if (level !== 'LOW') tips.push('tip4');
+    if (level === 'HIGH') tips.push('tip5');
+    if (level === 'LOW') tips.push('tip6');
+    return { type:type, factors:factors, score:score, level:level, tips:tips };
+  }
+  function renderSpoil(){
+    var box = $('#spoilOut');
+    if (!lastSpoil){ box.innerHTML = '<p class="err">' + esc(t('errSpoil')) + '</p>'; return; }
+    var r = lastSpoil, lvl = r.level.toLowerCase();
+    box.innerHTML =
+      '<div class="verdict"><span class="stamp ' + lvl + '">' + esc(t('r_'+r.level)) + '</span><h3>' + esc(t('h_'+r.level)) + '</h3></div>' +
+      '<div class="meter ' + lvl + '" aria-hidden="true"><i style="width:' + Math.max(6, r.score / 6 * 100) + '%"></i></div>' +
+      r.factors.map(function(f){
+        var name = t('n_'+f.key);
+        var msg = t('f_'+f.status, { name:name, safe:f.safe, unit:f.unit, hint:t('hint_'+f.key+'_'+r.type) });
+        return '<div class="factor"><span class="dot ' + f.status + '"></span><div><b>' + esc(name) + ': ' + esc(f.value) + esc(f.unit) + '</b><br><span class="muted">' + esc(msg) + '</span></div></div>';
+      }).join('') +
+      '<h4>' + esc(t('whatDo')) + '</h4>' +
+      '<ul class="tips">' + r.tips.map(function(k){ return '<li>' + esc(t(k)) + '</li>'; }).join('') + '</ul>' +
+      '<p class="tiny">' + esc(t('spoilDisclaimer')) + '</p>';
+  }
+  function runSpoil(){
+    var v = { moisture:numVal('#s-moist'), temperature:numVal('#s-temp'), humidity:numVal('#s-hum') };
+    var ok = isFinite(v.moisture) && isFinite(v.temperature) && isFinite(v.humidity) &&
+             v.moisture >= 0 && v.moisture <= 100 && v.humidity >= 0 && v.humidity <= 100 && v.temperature >= -20 && v.temperature <= 70;
+    lastSpoil = ok ? assess($('#s-type').value, v) : null;
+    renderSpoil();
+  }
+
+  /* ---------------- storage finder ---------------- */
+  function opt(value, label){ return '<option value="' + esc(value) + '">' + esc(label) + '</option>'; }
+  function fillSelect(sel, items, keep){
+    var cur = keep != null ? keep : sel.value;
+    sel.innerHTML = items.map(function(x){ return opt(x[0], x[1]); }).join('');
+    if (items.some(function(x){ return x[0] === cur; })) sel.value = cur;
+  }
+  function buildFilters(){
+    var states = Array.from(new Set(WH.map(function(w){ return w.state; }).filter(Boolean))).sort();
+    fillSelect($('#w-state'), [['', t('allStates')]].concat(states.map(function(s){ return [s, place(s)]; })));
+    var st = $('#w-state').value;
+    var ds = Array.from(new Set(WH.filter(function(w){ return !st || w.state === st; }).map(function(w){ return w.district; }).filter(Boolean))).sort();
+    fillSelect($('#w-district'), [['', t('allDistricts')]].concat(ds.map(function(d){ return [d, place(d)]; })));
+    fillSelect($('#w-type'), [['', t('allTypes')], ['Warehouse', t('typeWarehouse')], ['Cold storage', t('typeCold')]]);
+    fillSelect($('#w-enwr'), [['', t('anyOpt')], ['yes', t('enwrYes')], ['no', t('enwrNo')]]);
+    fillSelect($('#w-crop'), [['', t('anyCrop')]].concat(CROPS.map(function(c){ return [c, t('crop_'+c)]; })));
+  }
+  function renderWh(){
+    var f = { state:$('#w-state').value, district:$('#w-district').value, type:$('#w-type').value, enwr:$('#w-enwr').value, crop:$('#w-crop').value };
+    var rows = WH.filter(function(w){
+      return (!f.state || w.state === f.state) && (!f.district || w.district === f.district) && (!f.type || w.type === f.type) &&
+             (!f.enwr || (f.enwr === 'yes') === !!w.enwr) && (!f.crop || w.crops.indexOf(f.crop) >= 0);
+    });
+    $('#whCount').textContent = rows.length ? t('whCount',{n:rows.length}) : (WH.length ? t('whNone') : 'No verified warehouse listings are available yet.');
+    $('#whList').innerHTML = rows.map(function(w){
+      return '<article class="wh"><h3>' + esc(w.name || (w.type === 'Cold storage' ? t('typeCold') : t('typeWarehouse'))) + '</h3>' +
+        '<span class="muted">' + esc([place(w.district), place(w.state), w.address].filter(Boolean).join(' · ')) + '</span>' +
+        '<div class="tags"><span class="tag">' + esc(w.capacity_quintals != null ? t('capacity',{n:fmt(w.capacity_quintals,0)}) : 'Capacity not listed') + '</span>' +
+        '<span class="tag">' + esc(w.rent_per_quintal_week != null ? t('rent',{n:inr(w.rent_per_quintal_week)}) : 'Rent on request') + '</span>' +
+        (w.enwr ? '<span class="tag">e-NWR</span>' : '') + '</div>' +
+        '<span><b>' + esc(t('crops')) + ':</b> ' + esc(w.crops.length ? w.crops.join(', ') : 'Not listed') + '</span>' +
+        '<span><b>Contact:</b> ' + esc(w.contact || 'Contact not provided') + '</span>' +
+        '<span class="tiny">Verified listing · ' + esc(w.updated_at ? new Date(w.updated_at).toLocaleDateString('en-IN') : 'Update date not listed') + '</span></article>';
+    }).join('');
+  }
+  async function loadWarehouses(){
+    $('#whCount').textContent = 'Loading verified warehouse listings…';
+    $('#whList').innerHTML = '';
+    try {
+      var response = await fetch('/api/warehouses');
+      var data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Warehouse service unavailable');
+      WH = (Array.isArray(data.records) ? data.records : []).map(function(w){
+        return { name:w.name, state:w.state, district:w.district, address:w.address, type:w.storage_type,
+          capacity_quintals:w.capacity_quintals, rent_per_quintal_week:w.rent_per_quintal_week,
+          contact:w.contact, enwr:!!w.enwr_supported,
+          crops:Array.isArray(w.crops) ? w.crops : String(w.crops || '').split(',').map(function(x){return x.trim();}).filter(Boolean),
+          updated_at:w.updated_at };
+      });
+      buildFilters(); renderWh();
+    } catch (error) {
+      WH = []; buildFilters();
+      $('#whCount').textContent = 'Verified listings could not be loaded.';
+      $('#whList').innerHTML = '<p class="err">' + esc(error.message) + ' The database may not be configured yet. No demo or fictional listings are displayed.</p>';
+    }
+  }
+
+
+  /* ---------------- language + tabs ---------------- */
+  function applyStatic(){
+    $$('[data-i18n]').forEach(function(el){ el.textContent = t(el.getAttribute('data-i18n')); });
+    document.documentElement.lang = lang;
+    $$('[data-lang]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+  }
+  function setLang(l, save){
+    lang = l;
+    if (save){ try { localStorage.setItem('ks_lang', l); } catch (e) {} }
+    applyStatic(); buildFilters(); renderWh(); renderHero(); renderCalc(); renderSpoil();
+  }
+  $$('[data-lang]').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang'), true); }); });
+
+  function showTab(name){
+    ['calc','wh','spoil'].forEach(function(n){
+      var on = n === name;
+      $('#pane-' + n).hidden = !on;
+      var tab = $('#tab-' + n); tab.setAttribute('aria-selected', String(on)); tab.tabIndex = on ? 0 : -1;
+    });
+  }
+  var tabBtns = $$('[data-tab]');
+  tabBtns.forEach(function(b, idx){
+    b.addEventListener('click', function(){ showTab(b.getAttribute('data-tab')); });
+    b.addEventListener('keydown', function(e){
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var n = tabBtns[(idx + (e.key === 'ArrowRight' ? 1 : tabBtns.length - 1)) % tabBtns.length];
+      n.focus(); showTab(n.getAttribute('data-tab'));
+    });
+  });
+
+  /* forms */
+  $('#calcForm').addEventListener('submit', function(e){ e.preventDefault(); lastCalc = (function(){ var i = readCalc(); return i ? holdOrSell(i) : null; })(); renderCalc(); });
+  $('#c-crop').addEventListener('change', function(e){
+    var s = SAMPLE[e.target.value]; if (!s) return;
+    $('#c-today').value = s[0]; $('#c-later').value = s[1]; $('#c-store').value = s[2];
+    var i = readCalc(); lastCalc = i ? holdOrSell(i) : null; renderCalc();
+  });
+  $('#spoilForm').addEventListener('submit', function(e){ e.preventDefault(); runSpoil(); });
+  $('#w-state').addEventListener('change', function(){ $('#w-district').value = ''; buildFilters(); renderWh(); });
+  ['#w-district','#w-type','#w-enwr','#w-crop'].forEach(function(s){ $(s).addEventListener('change', renderWh); });
+  loadWarehouses();
+
+  function setLiveStatus(id, message, kind){ var el=$(id); el.textContent=message; el.className='tiny'+(kind?' '+kind:''); }
+  $('#load-mandi').addEventListener('click', async function(){
+    var out=$('#mandi-output'); out.innerHTML=''; setLiveStatus('#mandi-status','Fetching reported mandi prices…');
+    var q=new URLSearchParams(); [['state','#m-state'],['district','#m-district'],['commodity','#m-crop']].forEach(function(pair){var v=$(pair[1]).value.trim();if(v)q.set(pair[0],v);});
+    try {
+      var r=await fetch('/api/mandi?'+q.toString()); var d=await r.json();
+      if(!r.ok) throw new Error(d.error || 'Could not fetch mandi prices');
+      var rows=Array.isArray(d.records)?d.records:[];
+      if(!rows.length){setLiveStatus('#mandi-status','No matching records returned. Try a broader search.');return;}
+      setLiveStatus('#mandi-status',rows.length+' reported records received from '+(d.source||'market data service')+'.','ok');
+      out.innerHTML='<table><thead><tr><th>Date</th><th>Market</th><th>Commodity</th><th>Modal ₹/qtl</th><th></th></tr></thead><tbody>'+rows.map(function(x){return '<tr><td>'+esc(x.arrival_date||'—')+'</td><td>'+esc(x.market||'—')+'</td><td>'+esc(x.commodity||'—')+'</td><td>'+esc(x.modal_price||'—')+'</td><td><button class="btn ghost use-mandi" type="button" data-price="'+(Number(x.modal_price)||0)+'">Use</button></td></tr>';}).join('')+'</tbody></table>';
+      Array.prototype.forEach.call(out.querySelectorAll('.use-mandi'),function(b){b.addEventListener('click',function(){var price=Number(b.getAttribute('data-price'));if(price>0){$('#c-today').value=price;showTab('calc');$('#tab-calc').focus();}});});
+    } catch(error){setLiveStatus('#mandi-status',error.message,'error');}
+  });
+  $('#load-weather').addEventListener('click', async function(){
+    var placeName=$('#weather-place').value.trim(); if(!placeName){setLiveStatus('#weather-status','Enter a town or city.','error');return;}
+    setLiveStatus('#weather-status','Finding location and fetching weather…'); $('#weather-output').innerHTML='';
+    try {
+      var gr=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(placeName)+'&count=1&language=en&format=json'); var gd=await gr.json();
+      if(!gd.results || !gd.results.length) throw new Error('Location not found. Try another town or city.');
+      var loc=gd.results[0]; var wr=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+loc.latitude+'&longitude='+loc.longitude+'&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m&timezone=auto'); var wd=await wr.json();
+      if(!wr.ok || !wd.current) throw new Error('Weather service did not return current conditions.');
+      var c=wd.current; setLiveStatus('#weather-status','Current conditions for '+loc.name+(loc.admin1?', '+loc.admin1:'')+'.','ok');
+      $('#weather-output').innerHTML='<div class="nums"><div class="num"><span>Temperature</span><b>'+esc(c.temperature_2m)+'°C</b></div><div class="num"><span>Humidity</span><b>'+esc(c.relative_humidity_2m)+'%</b></div><div class="num"><span>Precipitation</span><b>'+esc(c.precipitation)+' mm</b></div></div><p class="tiny">Observation time: '+esc(c.time||'Not supplied')+'</p>';
+      $('#s-hum').value=c.relative_humidity_2m; $('#s-temp').value=c.temperature_2m;
+    } catch(error){setLiveStatus('#weather-status',error.message,'error');}
+  });
+
+  /* start: pick saved or browser language, then show every tool in a working state */
+  var start = 'en';
+  try { start = localStorage.getItem('ks_lang') || ''; } catch (e) {}
+  if (!I[start]) {
+    var nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    start = I[nav] ? nav : 'en';
+  }
+  lastCalc = holdOrSell(readCalc());
+  runSpoil();
+  setLang(start, false);
+})();
 </script>
+
 </body></html>
